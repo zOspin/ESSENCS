@@ -1,8 +1,5 @@
 import { CATALOG_URL } from '../config/constants.js';
-
-export const DEFAULT_FILTERS = {
-  families: [],
-};
+import { sizePrice } from '../utils/formatters.js';
 
 export async function getProducts() {
   const res = await fetch(CATALOG_URL, { cache: 'no-store' });
@@ -10,11 +7,11 @@ export async function getProducts() {
   return res.json();
 }
 
-// `gender` en null = todos.
-export function filterProducts(products, { families }, gender = null, note = null) {
+// `gender` en null = todos. Los unisex entran tanto en Dama como en Caballero.
+// `note` en null = cualquiera; si no, solo los perfumes que llevan esa nota (salida, corazón o fondo).
+export function filterProducts(products, gender = null, note = null) {
   return products.filter((p) => {
-    if (gender && p.gender !== gender) return false;
-    if (families.length > 0 && !families.includes(p.family)) return false;
+    if (gender && p.gender !== gender && p.gender !== 'Unisex') return false;
     if (note && !getNotes(p).includes(note)) return false;
     return true;
   });
@@ -27,7 +24,7 @@ export function getNotes(product) {
 }
 
 // Las notas que más se repiten en el catálogo, de la más común a la menos, con cuántos perfumes la llevan.
-export function getTopNotes(products, limit = 10) {
+export function getTopNotes(products, limit = 12) {
   const count = new Map();
   for (const p of products) for (const n of getNotes(p)) count.set(n, (count.get(n) ?? 0) + 1);
   return [...count.entries()]
@@ -37,14 +34,19 @@ export function getTopNotes(products, limit = 10) {
     .map(([name, n]) => ({ name, count: n }));
 }
 
+// Perfumes con precio de oferta, para el apartado de Promociones.
+export function getOffers(products) {
+  return products.filter((p) => p.offerPrice && p.price && p.offerPrice < p.price);
+}
+
 export function sortProducts(products, sortBy) {
   const list = [...products];
-  if (sortBy === 'name') return list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
   return list.sort((a, b) => Number(b.featured) - Number(a.featured));
 }
 
-export function countActiveFilters({ families }) {
-  return families.length;
+// Total de la bolsa con el precio de hoy (el de oferta si lo hay).
+export function getCartTotal(items) {
+  return items.reduce((sum, i) => sum + (sizePrice(i.product, i.ml)?.now ?? 0) * i.qty, 0);
 }
 
 export function getCartCount(items) {

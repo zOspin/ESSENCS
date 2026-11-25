@@ -1,39 +1,29 @@
 import { useReveal } from '../../utils/useReveal.js';
-import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
-import { WHATSAPP_GREETING } from '../../config/constants.js';
-import { getWhatsAppUrl } from '../../services/whatsappService.js';
+import { useI18n } from '../../i18n/I18n.jsx';
+import RevealTitle from '../common/RevealTitle.jsx';
 
 // Cómo se compra aquí, en tres verbos: no hay pago en la web, el pedido se cierra por WhatsApp.
-const STEPS = [
-  { verb: 'Elige', text: 'Recorre la colección o empieza por una nota que te guste.' },
-  { verb: 'Añade', text: 'Suma a la bolsa los perfumes que quieras y cuántos de cada uno.' },
-  { verb: 'Escribe', text: 'Envía el pedido por WhatsApp y te respondemos por el chat para acordar el resto.' },
-];
+// Los pasos están en i18n/messages.js ('how.steps').
 
 export default function HowToOrder() {
   const ref = useReveal();
+  const { t } = useI18n();
 
   return (
     <section ref={ref} aria-labelledby="como-pedir" className="bg-ink-2">
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-8 lg:py-32">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <h2 id="como-pedir" className="font-display text-5xl font-medium tracking-[0.01em] text-soft sm:text-6xl">
-            Cómo pedir
-          </h2>
-          <a
-            href={getWhatsAppUrl(WHATSAPP_GREETING)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 self-start bg-gold-soft px-6 py-3.5 text-[15px] font-medium text-ink transition-[filter,scale] duration-300 hover:brightness-110 active:scale-[0.97] active:duration-100 lg:self-auto"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-            Escríbenos por WhatsApp
-          </a>
-        </div>
+        {/* El enlace a WhatsApp vive en el cierre, justo debajo: aquí solo se explica. */}
+        <RevealTitle
+          as="h2"
+          id="como-pedir"
+          lines={[t('how.title')]}
+          className="font-display text-5xl font-medium tracking-[0.01em] text-soft sm:text-6xl"
+        />
 
         <ol className="mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-          {STEPS.map(({ verb, text }, i) => (
-            <li key={verb} data-reveal style={{ '--d': `${[0, 110, 190][i]}ms` }}>
+          {/* La clave es la posición: al cambiar de idioma el paso no se vuelve a montar (y no se oculta). */}
+          {t('how.steps').map(({ verb, text }, i) => (
+            <li key={i} data-reveal style={{ '--d': `${[0, 110, 190][i]}ms` }}>
               <p className="font-display text-[clamp(2.6rem,5vw,4.75rem)] font-medium leading-none tracking-[0.01em] text-gold-soft">
                 {verb}
               </p>

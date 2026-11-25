@@ -27,6 +27,21 @@
       rel="stylesheet"
     />
     <title>ESSENCS Perfumería</title>
+    <!-- Tema e idioma guardados: se aplican antes de pintar, para que no parpadee el tema contrario. -->
+    <script>
+      try {
+        var t = localStorage.getItem('essencs-theme');
+        if (t === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f6f2ea';
+        }
+        var l = localStorage.getItem('essencs-lang');
+        if (/^(en|pt|fr|de|it|zh|ja|ko|ru|ar)$/.test(l)) {
+          document.documentElement.lang = l;
+          if (l === 'ar') document.documentElement.dir = 'rtl';
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,66 +1,38 @@
 import Select from '../common/Select.jsx';
 import Chip from '../common/Chip.jsx';
-import { GENDERS, SORT_OPTIONS } from '../../config/constants.js';
+import { GENDER_FILTERS, NOTE_PREFIX } from '../../config/constants.js';
+import { useI18n } from '../../i18n/I18n.jsx';
 
-// Una sola franja, un tono más clara que la página: para quién a la izquierda; filtros, orden y
-// cuántos perfumes hay a la derecha. La nota elegida arriba aparece aquí para poder quitarla.
-export default function ControlBar({
-  resultCount,
-  activeFilters,
-  gender,
-  onGenderChange,
-  note,
-  onClearNote,
-  sortBy,
-  onSortChange,
-  onOpenFilters,
-}) {
+// Filtros de la colección, debajo del título de la portada: arriba para quién; abajo "Ordenar por",
+// que trae Destacados y las notas de esencia más comunes (Vainilla, Ámbar...): elegir una deja solo
+// los perfumes que la llevan. El valor de cada nota queda en español (así está en el catálogo);
+// solo cambia lo que se lee.
+export default function ControlBar({ resultCount, gender, onGenderChange, sortBy, onSortChange, notes = [] }) {
+  const { t, note } = useI18n();
+  const options = [
+    { value: 'featured', label: t('filters.featured') },
+    ...notes.map(({ name, count }) => ({ value: `${NOTE_PREFIX}${name}`, label: `${note(name)} (${count})` })),
+  ];
+
   return (
-    <div className="flex flex-col gap-4 bg-ink-2 px-4 py-4 sm:px-5 lg:flex-row lg:items-center lg:justify-between">
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Para quién">
+    <div className="flex flex-col gap-4 rounded-2xl bg-ink-2 px-4 py-4 sm:px-5">
+      <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t('filters.forWhom')}>
         <Chip active={gender === null} onClick={() => onGenderChange(null)}>
-          Todos
+          {t('filters.all')}
         </Chip>
-        {GENDERS.map((g) => (
+        {GENDER_FILTERS.map((g) => (
           <Chip key={g} active={gender === g} onClick={() => onGenderChange(g)}>
-            {g}
+            {t(`filters.${g}`)}
           </Chip>
         ))}
-        {note && (
-          <button
-            type="button"
-            onClick={onClearNote}
-            aria-label={`Quitar la nota ${note}`}
-            className="ml-1 inline-flex cursor-pointer items-center gap-2 bg-gold-soft px-4 py-2.5 text-[15px] text-ink transition-[filter,scale] duration-300 hover:brightness-110 active:scale-[0.96] active:duration-100"
-          >
-            Con {note.toLowerCase()}
-            <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-              <path d="M2.5 2.5l7 7M9.5 2.5l-7 7" />
-            </svg>
-          </button>
-        )}
       </div>
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-        <p className="text-base text-muted tabular-nums" aria-live="polite">
-          {resultCount} {resultCount === 1 ? 'perfume' : 'perfumes'}
+        {/* La cantidad no se muestra, pero los lectores de pantalla sí la anuncian al filtrar. */}
+        <p className="sr-only" aria-live="polite">
+          {t('filters.count', resultCount)}
         </p>
-        <button
-          type="button"
-          onClick={onOpenFilters}
-          className="flex cursor-pointer items-center gap-2.5 bg-surface-2 px-4 py-2.5 text-[15px] text-soft transition-[background-color,color,scale] duration-300 hover:bg-[#26241f] hover:text-gold-soft active:scale-[0.97] active:duration-100"
-        >
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5 text-gold-soft" fill="none" stroke="currentColor" strokeWidth="1.3" aria-hidden="true">
-            <path d="M2 4h12M4 8h8M6 12h4" />
-          </svg>
-          Familias
-          {activeFilters > 0 && (
-            <span className="grid h-5 min-w-5 place-items-center rounded-full bg-gold-soft px-1 text-[13px] font-medium text-ink">
-              {activeFilters}
-            </span>
-          )}
-        </button>
-        <Select id="sort" label="Ordenar por" value={sortBy} options={SORT_OPTIONS} onChange={onSortChange} />
+        <Select id="sort" label={t('filters.sort')} value={sortBy} options={options} onChange={onSortChange} />
       </div>
     </div>
   );

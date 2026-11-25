@@ -1,19 +1,24 @@
 import { BRAND } from '../../config/constants.js';
+import { useI18n } from '../../i18n/I18n.jsx';
 
+// En celulares angostos el encabezado también lleva tema, WhatsApp, carrito e idioma: ahí el logo
+// queda solo con el isotipo (desde 440 px suma el nombre; desde tablet, también "Perfumería").
 export default function Logo() {
+  const { t } = useI18n();
   return (
-    <a href="#" className="group flex items-center gap-3" aria-label={`${BRAND.name} ${BRAND.tagline}`}>
-      {/* El PNG tiene fondo negro: mix-blend-screen lo funde con el fondo oscuro. */}
+    <a href="#" className="group flex min-w-0 items-center gap-3" aria-label={`${BRAND.name} ${t('tagline')}`}>
       <img
-        src={BRAND.isotipo}
+        src={BRAND.isotipoTransparent}
         alt=""
         width="44"
         height="44"
-        className="h-11 w-11 mix-blend-screen transition-[scale] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
+        className="logo-mark h-10 w-10 shrink-0 transition-[filter] duration-300 group-hover:brightness-125 sm:h-11 sm:w-11"
       />
-      <span className="leading-none">
-        <span className="block font-display text-xl font-medium tracking-[0.3em] text-gold-soft">{BRAND.name}</span>
-        <span className="mt-1 block text-[13px] text-muted">{BRAND.tagline}</span>
+      <span className="hidden leading-none min-[440px]:block">
+        <span className="block font-display text-lg font-medium tracking-[0.25em] text-gold-soft sm:text-xl sm:tracking-[0.3em]">
+          {BRAND.name}
+        </span>
+        <span className="mt-1 hidden text-[13px] text-muted sm:block">{t('tagline')}</span>
       </span>
     </a>
   );

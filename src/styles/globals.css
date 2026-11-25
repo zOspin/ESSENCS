@@ -22,6 +22,33 @@
   --font-ui: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
 
   --shadow-glow: 0 0 24px rgba(212, 175, 55, 0.35);
+
+  /* Un paso más claro que surface-2: fondo de chips, menús y botones al pasar el mouse. */
+  --color-surface-3: #26241f;
+  /* Papel de las fotos de producto. */
+  --color-paper: #efebe3;
+  /* Polvo dorado del fondo de la intro y el inicio. */
+  --color-dust: #fff0b3;
+}
+
+/* Tema claro (el oscuro es el de siempre). Las mismas piezas cambian de valor: el fondo pasa a
+   marfil, el texto a casi negro y el dorado se oscurece para leerse sobre claro. Los botones
+   dorados (bg-gold-soft + text-ink) siguen funcionando: dorado oscuro con letras marfil. */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-ink: #f6f2ea;
+  --color-ink-2: #eee8dc;
+  --color-surface: #fbf8f2;
+  --color-surface-2: #e9e2d4;
+  --color-surface-3: #ddd3c0;
+  --color-soft: #1c1812;
+  --color-muted: #6b6356;
+  --color-gold: #9a7628;
+  --color-gold-soft: #86661c;
+  --color-gold-light: #6a4f12;
+  --color-gold-line: rgba(134, 102, 28, 0.3);
+  --color-paper: #ebe4d6;
+  --color-dust: #b08a35;
 }
 
 @layer base {
@@ -80,4 +107,31 @@
 
 @utility tracking-luxe {
   letter-spacing: 0.25em;
+}
+
+/* En el tema claro, los dorados de las imágenes (logo y grabados) se oscurecen un poco para no
+   quedar lavados sobre el marfil. */
+:root[data-theme='light'] .logo-mark {
+  filter: brightness(0.72) saturate(1.3) contrast(1.1);
+}
+
+/* La entrada (intro e inicio) es siempre negra y dorada, en los dos temas: el logo está hecho para
+   fondo negro (sus letras "PERFUMERÍA" son blancas). Esta clase devuelve los valores del tema oscuro. */
+.theme-dark {
+  color-scheme: dark;
+  --color-ink: #0a0a0c;
+  --color-ink-2: #101014;
+  --color-surface: #141418;
+  --color-surface-2: #1a1a1e;
+  --color-surface-3: #26241f;
+  --color-soft: #f3f0ea;
+  --color-muted: #a59e92;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e2c77c;
+  --color-gold-light: #fff0b3;
+  --color-gold-line: rgba(212, 175, 55, 0.25);
+  --color-paper: #efebe3;
+  --color-dust: #fff0b3;
+  background-color: var(--color-ink);
+  color: var(--color-soft);
 }

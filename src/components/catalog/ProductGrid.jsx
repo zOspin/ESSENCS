@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import ProductCard from './ProductCard.jsx';
 import Button from '../common/Button.jsx';
+import { useI18n } from '../../i18n/I18n.jsx';
 
 // Retraso de cada tarjeta dentro de una misma tanda (las que entran juntas en pantalla):
 // huecos que se acortan, para que la fila llegue como una ola y no como una fila de espera.
@@ -13,6 +14,7 @@ const MIN_FOR_FEATURES = 8;
 
 export default function ProductGrid({ products, onExplore, onAddToCart, onResetFilters }) {
   const gridRef = useRef(null);
+  const { t } = useI18n();
 
   // Cada tarjeta aparece la primera vez que entra en pantalla, y nunca más.
   useEffect(() => {
@@ -38,11 +40,11 @@ export default function ProductGrid({ products, onExplore, onAddToCart, onResetF
 
   if (products.length === 0) {
     return (
-      <div className="fade-up flex flex-col items-center gap-5 bg-ink-2 px-6 py-24 text-center">
-        <p className="font-display text-3xl text-soft">Ningún perfume coincide</p>
-        <p className="text-base text-muted">Prueba con otra nota, otra familia o para otra persona.</p>
+      <div className="fade-up flex flex-col items-center gap-5 rounded-2xl bg-ink-2 px-6 py-24 text-center">
+        <p className="font-display text-3xl text-soft">{t('grid.emptyTitle')}</p>
+        <p className="text-base text-muted">{t('grid.emptyText')}</p>
         <Button variant="outline" onClick={onResetFilters}>
-          Limpiar filtros
+          {t('grid.reset')}
         </Button>
       </div>
     );

@@ -1,28 +1,22 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { BRAND } from '../../config/constants.js';
+import GoldDust from './GoldDust.jsx';
+import { CTA_FACE, CTA_FRAME, HOME_LOGO_IMG, HOME_STACK } from './homeLayout.js';
 
 // Duración total de la intro (debe coincidir con los tiempos de animations.css).
 const INTRO_MS = 4200;
 const EXIT_MS = 800;
-const PARTICLES = 40;
 
-// Intro al abrir la página: polvo dorado, una línea de luz que se abre en el logo,
-// un destello que lo recorre y el telón que se desvanece. Un clic o tecla la salta.
-export default function IntroSplash({ onDone }) {
+// Intro al abrir la página: polvo dorado, una línea de luz que se abre en el logo y un destello
+// que lo recorre. El fondo y la posición del logo son los mismos del inicio, así que al salir
+// solo se desvanece lo que es de la intro y el logo se queda quieto. Un clic o tecla la salta.
+// `onLeave` avisa cuando empieza a desvanecerse, para que el botón del inicio vaya entrando.
+export default function IntroSplash({ onLeave, onDone }) {
   const [leaving, setLeaving] = useState(false);
 
-  const particles = useMemo(
-    () =>
-      Array.from({ length: PARTICLES }, (_, i) => ({
-        id: i,
-        left: `${Math.random() * 100}%`,
-        size: `${1 + Math.random() * 3}px`,
-        delay: `${Math.random() * 1.8}s`,
-        duration: `${3 + Math.random() * 3}s`,
-        drift: `${(Math.random() - 0.5) * 120}px`,
-      })),
-    [],
-  );
+  useEffect(() => {
+    if (leaving) onLeave?.();
+  }, [leaving, onLeave]);
 
   useEffect(() => {
     const exit = setTimeout(() => setLeaving(true), INTRO_MS - EXIT_MS);
@@ -52,33 +46,25 @@ export default function IntroSplash({ onDone }) {
 
   return (
     <div
-      className={`intro fixed inset-0 z-[100] grid cursor-pointer place-items-center overflow-hidden bg-ink ${leaving ? 'intro-leave' : ''}`}
+      className={`intro theme-dark fixed inset-0 z-[100] flex cursor-pointer flex-col overflow-hidden bg-ink ${leaving ? 'intro-leave' : ''}`}
       onClick={skipNow}
       aria-hidden="true"
     >
-      <div className="intro-aura pointer-events-none absolute inset-0" />
+      <GoldDust auraIn />
 
-      {particles.map((p) => (
-        <span
-          key={p.id}
-          className="intro-dust"
-          style={{ left: p.left, width: p.size, height: p.size, animationDelay: p.delay, animationDuration: p.duration, '--drift': p.drift }}
-        />
-      ))}
-
-      <div className="relative grid place-items-center">
-        <div className="intro-burst pointer-events-none absolute h-[120%] w-[120%] rounded-full" />
-        <div className="intro-logo relative">
-          <img
-            src={BRAND.logoTransparent}
-            alt=""
-            width="720"
-            height="720"
-            className="h-auto max-h-[65svh] w-[min(90vw,34rem)] object-contain"
-          />
-          <div className="intro-shine pointer-events-none absolute inset-0" style={{ '--logo': `url(${BRAND.logoTransparent})` }} />
+      <div className={`relative flex-1 ${HOME_STACK}`}>
+        <div className="relative grid place-items-center">
+          <div className="intro-burst pointer-events-none absolute h-[120%] w-[120%] rounded-full" />
+          <div className="intro-logo relative">
+            <img src={BRAND.logoTransparent} alt="" width="720" height="720" className={HOME_LOGO_IMG} />
+            <div className="intro-shine pointer-events-none absolute inset-0" style={{ '--logo': `url(${BRAND.logoTransparent})` }} />
+          </div>
+          <div className="intro-line pointer-events-none absolute h-px w-[min(90vw,40rem)]" />
         </div>
-        <div className="intro-line pointer-events-none absolute h-px w-[min(90vw,40rem)]" />
+        {/* Hueco invisible del tamaño del botón "Catálogo": deja el logo a la misma altura que en el inicio. */}
+        <span className={`invisible ${CTA_FRAME}`}>
+          <span className={CTA_FACE}>Catálogo</span>
+        </span>
       </div>
     </div>
   );

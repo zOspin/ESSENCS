@@ -12,7 +12,7 @@ export default function ProductImage({ product, className = '', imgClassName = '
   }
 
   return (
-    <div className={`grid place-items-center bg-[#efebe3] ${className}`}>
+    <div className={`grid place-items-center bg-paper ${className}`}>
       <img
         src={product.image}
         alt={product.brand ? `${product.brand} ${product.name}` : product.name}

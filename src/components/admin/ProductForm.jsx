@@ -75,6 +75,9 @@ export default function ProductForm({ product, products, onSave, onClose }) {
         name: form.name.trim(),
         subtitle: form.subtitle.trim(),
         description: form.description.trim(),
+        // Vacío o 0 = sin precio / sin oferta (JSON omite los undefined).
+        price: Number(form.price) || undefined,
+        offerPrice: Number(form.offerPrice) || undefined,
         image,
         olfactoryPyramid: hasNotes ? pyramid : null,
       });
@@ -145,6 +148,28 @@ export default function ProductForm({ product, products, onSave, onClose }) {
                   <option key={f}>{f}</option>
                 ))}
               </select>
+            </Field>
+            <Field label="Precio (COP)">
+              <input
+                type="number"
+                min="0"
+                step="1000"
+                value={form.price ?? ''}
+                onChange={set('price')}
+                placeholder="Ej. 220000"
+                className={INPUT}
+              />
+            </Field>
+            <Field label="Precio de oferta (opcional)">
+              <input
+                type="number"
+                min="0"
+                step="1000"
+                value={form.offerPrice ?? ''}
+                onChange={set('offerPrice')}
+                placeholder="Vacío = sin oferta"
+                className={INPUT}
+              />
             </Field>
             <label className="flex items-center gap-3 self-end pb-2 text-sm text-soft">
               <input type="checkbox" checked={form.featured} onChange={set('featured')} className="h-4 w-4 accent-gold" />

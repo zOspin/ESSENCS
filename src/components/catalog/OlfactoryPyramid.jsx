@@ -1,28 +1,16 @@
-// Las notas salen en el orden en que el perfume se revela en la piel, tras posarse la ficha.
-const NOTE_DELAYS_MS = [200, 340, 450];
-
-const TIERS = [
-  { key: 'topNotes', label: 'Notas de salida', hint: 'Los primeros minutos', width: 'w-1/2' },
-  { key: 'heartNotes', label: 'Notas de corazón', hint: 'Las primeras horas', width: 'w-3/4' },
-  { key: 'baseNotes', label: 'Notas de fondo', hint: 'La estela que perdura', width: 'w-full' },
-];
+// En la ficha solo se muestran las notas de salida, con su título en dorado. Las de corazón y
+// fondo siguen en el catálogo (el filtro por nota de "Ordenar por" las usa), pero no se listan aquí.
+import { useI18n } from '../../i18n/I18n.jsx';
 
 export default function OlfactoryPyramid({ pyramid }) {
-  const tiers = TIERS.filter((tier) => pyramid[tier.key]?.length > 0);
+  const { t, note } = useI18n();
+  const notes = pyramid.topNotes ?? [];
+  if (notes.length === 0) return null;
 
   return (
-    <ol className="flex flex-col items-center gap-3">
-      {tiers.map((tier, i) => (
-        <li
-          key={tier.key}
-          className={`note-in ${tier.width} bg-ink-2 px-4 py-4 text-center`}
-          style={{ '--d': `${NOTE_DELAYS_MS[i]}ms` }}
-        >
-          <p className="text-[15px] font-medium text-gold-soft">{tier.label}</p>
-          <p className="mt-0.5 text-[13px] text-muted">{tier.hint}</p>
-          <p className="mt-2 text-base text-soft">{pyramid[tier.key].join(' · ')}</p>
-        </li>
-      ))}
-    </ol>
+    <div className="note-in self-start rounded-2xl bg-ink-2 px-5 py-5 text-center" style={{ '--d': '200ms' }}>
+      <p className="text-[15px] font-medium text-gold-soft">{t('detail.topNotes')}</p>
+      <p className="mt-3 text-base text-soft">{notes.map(note).join(' · ')}</p>
+    </div>
   );
 }
