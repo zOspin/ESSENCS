@@ -1,55 +1,105 @@
 # ESSENCS Perfumería
 
-E-commerce de alta perfumería (React + Vite + Tailwind CSS v4). La especificación completa está en [[PERFUMERIA]].
+> Tienda en línea de perfumería con estética *dark luxury*: catálogo filtrable, bolsa de compras y pedidos que llegan directo por WhatsApp.
 
-## Requisitos
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Playwright](https://img.shields.io/badge/Tests-Playwright-2EAD33?logo=playwright&logoColor=white)
 
-- Node.js 20 o superior
+## ¿Qué hace?
 
-## Uso
+ESSENCS es un e-commerce para una perfumería que vende por WhatsApp. En lugar de una pasarela de pago, el cliente arma su pedido en la web y lo envía con un clic como un mensaje ya redactado.
+
+- **Catálogo de 23 perfumes** con foto, video al pasar el mouse, familia olfativa y pirámide de notas (salida, corazón y fondo).
+- **Filtros**: por género (dama / caballero; los unisex salen en ambos) y por nota olfativa. Los perfumes destacados aparecen primero.
+- **Tres presentaciones** por perfume (5, 10 y 100 ml), con precio calculado por tamaño o definido a mano.
+- **Promociones**: sección propia con los perfumes que tienen precio de oferta.
+- **Bolsa de compras** que se guarda en el navegador (`localStorage`) y genera el pedido para WhatsApp con tamaños, cantidades y total en pesos colombianos.
+- **11 idiomas**, incluido árabe con escritura de derecha a izquierda, y **tema claro / oscuro**.
+- **Panel de administración local** (`/#admin`) para agregar, editar, destacar o eliminar perfumes y subir sus fotos. Solo existe en desarrollo: la web publicada no lo incluye.
+
+## Capturas
+
+<!-- Reemplaza estas rutas por tus capturas reales -->
+| Inicio | Colección |
+|---|---|
+| ![Inicio](docs/capturas/inicio.png) | ![Colección](docs/capturas/coleccion.png) |
+
+| Ficha del perfume | Bolsa y pedido por WhatsApp |
+|---|---|
+| ![Ficha](docs/capturas/ficha.png) | ![Bolsa](docs/capturas/bolsa.png) |
+
+| Panel de administración | Vista móvil |
+|---|---|
+| ![Admin](docs/capturas/admin.png) | ![Móvil](docs/capturas/movil.png) |
+
+## Tecnologías
+
+| Área | Herramientas |
+|---|---|
+| Interfaz | React 19, Tailwind CSS 4 (tokens con `@theme`) |
+| Build y servidor local | Vite 7 + plugin propio con una API de administración |
+| Datos | Catálogo en JSON (`public/catalog.json`) |
+| Internacionalización | Sistema i18n propio, 11 idiomas con soporte RTL |
+| Pruebas | Playwright (pruebas end-to-end) |
+
+### Arquitectura
+
+El código separa la interfaz de la lógica de negocio:
+
+- **`services/`** concentra las reglas: filtrar y ordenar el catálogo, calcular totales, armar el mensaje de WhatsApp y guardar cambios desde el panel.
+- **`components/`** solo presenta: `common/` (botones, chips, precio), `catalog/`, `modals/`, `layout/` y `admin/`.
+- **`config/`** reúne la marca, los tamaños, las familias olfativas y los tokens de diseño en un solo lugar.
+
+## Cómo correrlo
+
+**Requisitos:** Node.js 20 o superior.
 
 ```bash
-npm install     # instalar dependencias (solo la primera vez)
-npm run dev     # servidor de desarrollo en http://localhost:5173
-npm run build   # compilación de producción en dist/
+git clone https://github.com/zOspin/ESSENCS.git
+cd ESSENCS
+npm install
+npm run dev        # http://localhost:5173
 ```
 
-## Administrar el catálogo
+Otros comandos:
 
-La tienda no publica precios: cada perfume muestra una descripción breve y el precio se confirma por WhatsApp.
+```bash
+npm run build      # build de producción en dist/
+npm run preview    # sirve dist/ en local
+npm test           # pruebas end-to-end con Playwright
+npm run test:ui    # pruebas en modo interactivo
+```
 
-1. Ejecuta `npm run dev` y abre http://localhost:5173/#admin.
-2. Desde ahí puedes:
-   - **Agregar perfume**: foto, marca, nombre, presentación, descripción breve, para quién, familia y notas (opcional).
-   - **Editar** o **eliminar** un perfume, y marcarlo como **Destacado** (aparece primero).
+### Administrar el catálogo
+
+1. Ejecuta `npm run dev` y abre `http://localhost:5173/#admin`.
+2. Agrega, edita, destaca o elimina perfumes.
 3. Los cambios se guardan en `public/catalog.json` y las fotos en `public/assets/products/`.
-4. Para que lleguen a la web publicada, súbelos a GitHub (`git add -A`, `git commit`, `git push`).
-
-El panel solo existe en tu computador con `npm run dev`: la web publicada no lo incluye, así que nadie más puede cambiar el catálogo.
-
-Las fotos originales del catálogo base están en `CATALOGO/`.
+4. Haz commit y push para publicarlos.
 
 ## Estructura
 
 ```text
-public/
-├── catalog.json        catálogo (lo escribe el panel de administración)
-└── assets/products/    fotos de los perfumes
-vite-plugins/adminApi.js  API local que usa el panel (solo en desarrollo)
-src/
-├── config/      theme.js (tokens de diseño), constants.js (marca, WhatsApp, moneda, familias, orden)
-├── styles/      globals.css (Tailwind + @theme), animations.css (Aura Ripple, transiciones)
-├── utils/       formatters.js (moneda COP), auraEffect.js, cartStorage.js (bolsa guardada)
-├── services/    productService.js (catálogo, filtros, orden, totales), whatsappService.js (pedido),
-│                catalogAdminService.js (guardar catálogo y subir fotos)
-└── components/
-    ├── common/   Button, Badge, Chip, Select, Logo, Overlay, CloseButton
-    ├── layout/   Header, NavigationMenu, Footer
-    ├── catalog/  ControlBar, ProductCard, ProductGrid, ProductImage, OlfactoryPyramid, PerfumeBottle (SVG)
-    ├── modals/   CartDrawer, FilterModal, ProductDetailModal
-    └── admin/    AdminPanel, ProductForm
+ESSENCS/
+├── public/
+│   ├── catalog.json          catálogo de perfumes
+│   └── assets/               fotos, videos y logotipos
+├── src/
+│   ├── config/               marca, WhatsApp, tamaños, tokens de diseño
+│   ├── services/             productos, pedido por WhatsApp, administración
+│   ├── components/           common, catalog, modals, layout, admin
+│   ├── i18n/                 traducciones (11 idiomas)
+│   ├── utils/                formato de moneda, bolsa guardada, tema, animaciones
+│   └── styles/               Tailwind y animaciones
+├── vite-plugins/adminApi.js  API local del panel (solo en desarrollo)
+├── tests/                    pruebas Playwright
+└── PERFUMERIA.md             especificación de producto y diseño
 ```
 
-El logotipo vive en `public/assets/brand/` (`essencs-logo.png` completo, `essencs-isotipo.png` para el encabezado); el original en alta resolución está en `LOGO/`. Nombre, lema y correo de la marca se cambian en `src/config/constants.js` (`BRAND`).
+La especificación completa (diseño, arquitectura y requisitos) está en [PERFUMERIA.md](PERFUMERIA.md).
 
-Los colores de marca están en `src/styles/globals.css` (bloque `@theme`) y se usan como utilidades de Tailwind: `bg-ink`, `bg-surface`, `text-gold`, `border-gold-line`, `text-gold-gradient`, `shadow-glow`.
+## Autor
+
+**Emmanuel Ospina** · [@zOspin](https://github.com/zOspin)
