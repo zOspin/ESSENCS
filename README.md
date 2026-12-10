@@ -95,10 +95,11 @@ ESSENCS/
 │   └── styles/               Tailwind y animaciones
 ├── vite-plugins/adminApi.js  API local del panel (solo en desarrollo)
 ├── tests/                    pruebas Playwright
-└── PERFUMERIA.md             especificación de producto y diseño
+├── originales/               fotos originales del catálogo y logotipo en alta resolución
+└── docs/                     especificación (PERFUMERIA.md) y capturas
 ```
 
-La especificación completa (diseño, arquitectura y requisitos) está en [PERFUMERIA.md](PERFUMERIA.md).
+La especificación completa (diseño, arquitectura y requisitos) está en [docs/PERFUMERIA.md](docs/PERFUMERIA.md).
 
 ## Autor
 

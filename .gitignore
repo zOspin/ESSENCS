@@ -14,3 +14,6 @@ dist
 # Material local: capturas de revisión y el proyecto del reel (tiene su propia clave en .env)
 /capturas-volver/
 /marketing/
+
+# Notas locales de Obsidian
+.obsidian/
