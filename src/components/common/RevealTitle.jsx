@@ -37,7 +37,7 @@ export default function RevealTitle({ as: Tag = 'h1', lines, id, className = '',
     <Tag ref={ref} id={id} className={`${className} ${inView ? 'is-in' : ''}`}>
       <span className="sr-only">{shown.join(' ')}</span>
       {shown.map((line, li) => (
-        <span key={`${lang}-${li}`} aria-hidden="true" className="block overflow-hidden pb-[0.12em]">
+        <span key={`${lang}-${li}`} aria-hidden="true" className="title-line block pb-[0.12em]">
           {line.split(' ').map((word, wi) => (
             <Fragment key={wi}>
               {wi > 0 && ' '}

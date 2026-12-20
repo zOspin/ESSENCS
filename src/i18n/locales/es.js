@@ -44,6 +44,7 @@ export const messages = {
   'added.view': 'Ver bolsa',
   'price.offer': 'Precio de oferta: ',
   'price.before': 'Antes: ',
+  'price.ask': 'Consultar precio',
   'detail.back': 'Volver',
   'detail.backLabel': 'Volver a los perfumes',
   'detail.video': 'Video',
@@ -74,24 +75,18 @@ export const messages = {
   'footer.line': 'Perfumes de diseñador y perfumería árabe.',
   'promos.title': 'Promociones',
   'promos.lead': 'Precios especiales por tiempo limitado. Pídelos por WhatsApp mientras duren.',
-  'promos.empty': 'Por ahora no hay promociones activas. Vuelve pronto.',
+  'promos.soon': 'muy pronto',
+  'promos.soonText': 'Estamos preparando precios especiales en fragancias seleccionadas. Escríbenos y te avisamos primero.',
+  'promos.notify': 'Avísame por WhatsApp',
+  'promos.waNotify': (brand) => `Hola ${brand}, quiero que me avisen cuando tengan promociones.`,
   'about.title': 'Nosotros',
-  'about.lead': (brand) =>
-    `${brand} es una perfumería que reúne perfumes de diseñador y perfumería árabe en un solo lugar, para que encuentres tu fragancia y la pidas sin complicaciones.`,
-  'about.blocks': [
-    {
-      title: 'Qué encuentras',
-      text: 'Fragancias de diseñador y de perfumería árabe, de casas como Versace, Jean Paul Gaultier, Lattafa, Armaf y Bharara, para dama y caballero.',
-    },
-    {
-      title: 'Cómo compras',
-      text: 'Eliges en la web, armas tu bolsa y nos envías el pedido por WhatsApp. Por el chat te confirmamos disponibilidad y envío.',
-    },
-    {
-      title: 'Te asesoramos',
-      text: 'Si no sabes cuál elegir, cuéntanos qué te gusta oler y te ayudamos a escoger el tuyo.',
-    },
-  ],
+  // Entre asteriscos va la frase que se resalta en dorado.
+  'about.lead': 'Creemos que elegir una loción o un perfume va mucho más allá de comprar un aroma agradable: es encontrar *ese sello personal que habla por ti antes de decir una palabra*, te acompaña en tu día a día y deja huella en cada momento importante.',
+  'about.story': 'Nacimos con una idea clara: acercar fragancias de excelente calidad, buena fijación y aromas inolvidables a personas que buscan oler increíble sin complicarse ni pagar de más. Sabemos que cada piel es distinta y cada ocasión pide algo especial —no es lo mismo un aroma fresco para trabajar, uno versátil para diario o uno intenso para una noche especial—, por eso nos enfocamos en asesorarte con honestidad para que elijas exactamente lo que va contigo.',
+  'about.missionTitle': 'Misión',
+  'about.mission': 'Ayudar a cada persona a encontrar la loción ideal para su piel, su estilo y cada momento de su vida, ofreciendo fragancias de excelente calidad, buena fijación y precios justos. Brindamos una asesoría honesta y cercana para que cada cliente elija con seguridad un aroma que lo haga sentir cómodo, seguro y bien representado.',
+  'about.visionTitle': 'Visión',
+  'about.vision': 'Ser la marca y punto de referencia preferido en la venta de lociones y perfumes, reconocidos por la calidad de nuestras fragancias, la confianza de nuestros clientes y una atención personalizada que convierte cada compra en una experiencia memorable y duradera.',
   'wa.greeting': (brand) => `Hola ${brand}, quiero información sobre sus perfumes.`,
   'wa.order': (brand) => `Hola ${brand}, quiero hacer este pedido:`,
   'wa.total': 'Total',

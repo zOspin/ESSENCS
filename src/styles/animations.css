@@ -144,6 +144,12 @@
 /* Títulos (RevealTitle.jsx): cada letra sube desde detrás de su línea con un leve giro que se
    endereza al llegar. El retraso de cada letra viene en --d. Antes de entrar en pantalla las letras
    esperan abajo; con movimiento reducido están a la vista desde el principio. */
+/* La línea solo recorta por abajo (de donde suben las letras): a los lados y arriba no corta,
+   así una palabra larga o un acento nunca quedan mochos. */
+.title-line {
+  clip-path: inset(-0.5em -100vw 0 -100vw);
+}
+
 .title-char {
   display: inline-block;
   transform-origin: 0 100%;
@@ -662,4 +668,55 @@
 [dir='rtl'] .title-rule {
   background: linear-gradient(270deg, #f3e2b0 0%, #d4b35c 35%, #a8822f 70%, rgba(168, 130, 47, 0) 100%);
   transform-origin: right;
+}
+
+/* Promociones "muy pronto": el texto dorado con un destello que lo cruza cada pocos segundos,
+   y un resplandor detrás que respira despacio. */
+.soon-shine {
+  color: var(--color-gold-soft);
+  background-image: linear-gradient(
+    110deg,
+    var(--color-gold-soft) 0%,
+    var(--color-gold-soft) 40%,
+    color-mix(in srgb, var(--color-gold-soft) 35%, #fff) 50%,
+    var(--color-gold-soft) 60%,
+    var(--color-gold-soft) 100%
+  );
+  background-size: 300% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: soon-shine 5s var(--ease-out) 1.2s infinite;
+}
+
+@keyframes soon-shine {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0% 0;
+  }
+}
+
+.soon-glow {
+  animation: soon-glow 6s ease-in-out infinite;
+}
+
+@keyframes soon-glow {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soon-shine,
+  .soon-glow {
+    animation: none !important;
+  }
 }

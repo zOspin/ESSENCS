@@ -45,7 +45,7 @@ export default function CollectionHero({ products, onExplore, children }) {
           {/* Las letras suben una a una desde detrás de su línea (en árabe no hay segunda línea). */}
           <RevealTitle
             lines={[t('hero.title1'), t('hero.title2')]}
-            className="font-display text-[clamp(2.5rem,5vw,5.25rem)] font-medium leading-[1.02] tracking-[0.01em] text-gold-soft"
+            className="font-display text-[clamp(2.5rem,4.6vw,4.5rem)] font-medium leading-[1.02] tracking-[0.01em] text-gold-soft"
           />
           {/* Filete dorado bajo el título: se abre de izquierda a derecha cuando el título ya subió. */}
           <div
