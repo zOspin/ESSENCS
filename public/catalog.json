@@ -6,7 +6,7 @@
     "subtitle": "Eau de Parfum - 100 ml",
     "family": "Ámbar",
     "gender": "Hombre",
-    "price": 320000,
+    "price": 463000,
     "featured": false,
     "image": "/assets/products/versace-eros-flame.jpg",
     "video": "/assets/videos/versace-eros-flame.mp4",
@@ -42,8 +42,7 @@
     "subtitle": "Eau de Toilette - 100 ml",
     "family": "Aromática",
     "gender": "Hombre",
-    "price": 540000,
-    "offerPrice": 430000,
+    "price": 463000,
     "featured": false,
     "image": "/assets/products/versace-eros.jpg",
     "video": "/assets/videos/versace-eros.mp4",
@@ -70,6 +69,7 @@
   },
   {
     "id": "jpg-le-male-le-parfum",
+    "hidden": true,
     "brand": "Jean Paul Gaultier",
     "name": "Le Male Le Parfum",
     "subtitle": "Le Parfum",
@@ -96,6 +96,7 @@
   },
   {
     "id": "jpg-le-beau-le-parfum",
+    "hidden": true,
     "brand": "Jean Paul Gaultier",
     "name": "Le Beau Le Parfum",
     "subtitle": "Le Parfum",
@@ -127,6 +128,7 @@
   },
   {
     "id": "jpg-le-male-in-blue",
+    "hidden": true,
     "brand": "Jean Paul Gaultier",
     "name": "Le Male In Blue",
     "subtitle": "Eau de Parfum - Edición limitada",
@@ -153,6 +155,7 @@
   },
   {
     "id": "lattafa-asad-bourbon",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Asad Bourbon",
     "subtitle": "Eau de Parfum",
@@ -189,7 +192,7 @@
     "subtitle": "Eau de Parfum - 100 ml",
     "family": "Frutal",
     "gender": "Hombre",
-    "price": 180000,
+    "price": 420000,
     "featured": false,
     "image": "/assets/products/bharara-king.jpg",
     "video": "/assets/videos/bharara-king.mp4",
@@ -218,7 +221,7 @@
     "subtitle": "Eau de Parfum - Edición limitada",
     "family": "Cítrica",
     "gender": "Hombre",
-    "price": 230000,
+    "price": 350000,
     "featured": false,
     "image": "/assets/products/armaf-odyssey-mandarin.jpg",
     "video": "/assets/videos/armaf-odyssey-mandarin.mp4",
@@ -250,7 +253,7 @@
     "subtitle": "Eau de Parfum",
     "family": "Gourmand",
     "gender": "Mujer",
-    "price": 500000,
+    "price": 450000,
     "featured": false,
     "image": "/assets/products/ariana-grande-cloud.jpg",
     "video": "/assets/videos/ariana-grande-cloud.mp4",
@@ -280,7 +283,7 @@
     "subtitle": "Eau de Parfum",
     "family": "Floral",
     "gender": "Mujer",
-    "price": 210000,
+    "price": 280000,
     "featured": false,
     "image": "/assets/products/lattafa-yara.jpg",
     "olfactoryPyramid": {
@@ -303,6 +306,7 @@
   },
   {
     "id": "lattafa-yara-tous",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Yara Tous",
     "subtitle": "Eau de Parfum",
@@ -334,6 +338,7 @@
   },
   {
     "id": "lattafa-haya",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Haya",
     "subtitle": "Eau de Parfum - 100 ml",
@@ -372,7 +377,7 @@
     "subtitle": "Eau de Parfum - 100 ml",
     "family": "Gourmand",
     "gender": "Mujer",
-    "price": 240000,
+    "price": 345000,
     "featured": false,
     "image": "/assets/products/lattafa-eclaire.jpg",
     "video": "/assets/videos/lattafa-eclaire.mp4",
@@ -397,6 +402,7 @@
   },
   {
     "id": "lattafa-badee-noble-blush",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Bade'e Al Oud Noble Blush",
     "subtitle": "Eau de Parfum",
@@ -430,8 +436,7 @@
     "subtitle": "Eau de Parfum",
     "family": "Gourmand",
     "gender": "Mujer",
-    "price": 180000,
-    "offerPrice": 150000,
+    "price": 377000,
     "featured": false,
     "image": "/assets/products/armaf-yum-yum.jpg",
     "video": "/assets/videos/armaf-yum-yum.mp4",
@@ -463,7 +468,7 @@
     "subtitle": "Eau de Parfum",
     "family": "Floral",
     "gender": "Mujer",
-    "price": 220000,
+    "price": 340000,
     "featured": false,
     "image": "/assets/products/rave-now-women.jpg",
     "olfactoryPyramid": {
@@ -491,8 +496,7 @@
     "subtitle": "Eau de Parfum",
     "family": "Ámbar",
     "gender": "Unisex",
-    "price": 220000,
-    "offerPrice": 190000,
+    "price": 400000,
     "featured": false,
     "image": "/assets/products/lattafa-khamrah.jpg",
     "olfactoryPyramid": {
@@ -517,6 +521,7 @@
   },
   {
     "id": "al-haramain-amber-oud-gold",
+    "hidden": true,
     "brand": "Al Haramain",
     "name": "Amber Oud Gold Edition",
     "subtitle": "Eau de Parfum - 120 ml",
@@ -545,6 +550,7 @@
   },
   {
     "id": "lattafa-badee-honor-glory",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Bade'e Al Oud Honor & Glory",
     "subtitle": "Eau de Parfum",
@@ -577,6 +583,7 @@
   },
   {
     "id": "lattafa-badee-sublime",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Bade'e Al Oud Sublime",
     "subtitle": "Eau de Parfum",
@@ -607,6 +614,7 @@
   },
   {
     "id": "lattafa-badee-amethyst",
+    "hidden": true,
     "brand": "Lattafa",
     "name": "Bade'e Al Oud Amethyst",
     "subtitle": "Eau de Parfum",
@@ -640,7 +648,7 @@
     "subtitle": "Eau de Parfum - Gourmand Edition",
     "family": "Gourmand",
     "gender": "Unisex",
-    "price": 240000,
+    "price": 360000,
     "featured": false,
     "image": "/assets/products/armaf-odyssey-dubai-chocolat.jpg",
     "video": "/assets/videos/armaf-odyssey-dubai-chocolat.mp4",
@@ -672,7 +680,7 @@
     "subtitle": "Eau de Parfum - 100 ml",
     "family": "Amaderada",
     "gender": "Unisex",
-    "price": 150000,
+    "price": 420000,
     "featured": false,
     "image": "/assets/products/stallion-53.jpg",
     "video": "/assets/videos/stallion-53.mp4",
@@ -694,5 +702,973 @@
       ]
     },
     "description": "Amaderado y sereno: cardamomo y violeta con iris sobre sándalo, cuero y papiro. Cremoso, elegante y con estilo de perfumería nicho."
+  },
+  {
+    "id": "carolina-herrera-212-vip-men",
+    "brand": "Carolina Herrera",
+    "name": "212 VIP Men",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/carolina-herrera-212-vip-men.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Lima",
+        "Maracuyá",
+        "Pimienta"
+      ],
+      "heartNotes": [
+        "Ginebra",
+        "Menta",
+        "Jengibre"
+      ],
+      "baseNotes": [
+        "Cuero",
+        "Notas amaderadas",
+        "Ámbar"
+      ]
+    },
+    "description": "Noche de fiesta en Nueva York: lima, maracuyá y un toque de gin helado sobre cuero y maderas. Fresco, festivo y seguro de sí."
+  },
+  {
+    "id": "carolina-herrera-ch-men",
+    "brand": "Carolina Herrera",
+    "name": "CH Men",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Amaderada",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/carolina-herrera-ch-men.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Toronja",
+        "Bergamota",
+        "Notas verdes"
+      ],
+      "heartNotes": [
+        "Cuero",
+        "Azafrán",
+        "Violeta"
+      ],
+      "baseNotes": [
+        "Ámbar",
+        "Notas amaderadas",
+        "Benjuí"
+      ]
+    },
+    "description": "Elegancia de caballero: toronja y bergamota frescas sobre cuero suave, azafrán y maderas ambaradas. Sobrio, cálido y distinguido."
+  },
+  {
+    "id": "carolina-herrera-good-girl-blush",
+    "brand": "Carolina Herrera",
+    "name": "Good Girl Blush",
+    "subtitle": "Eau de Parfum - 80 ml",
+    "family": "Floral",
+    "gender": "Mujer",
+    "price": 700000,
+    "featured": false,
+    "image": "/assets/products/carolina-herrera-good-girl-blush.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Bergamota",
+        "Mandarina",
+        "Almendra"
+      ],
+      "heartNotes": [
+        "Ylang-ylang",
+        "Rosa"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Haba tonka"
+      ]
+    },
+    "description": "La cara más luminosa de Good Girl: bergamota y mandarina con ylang-ylang y rosa sobre vainilla y haba tonka. Floral, empolvado y radiante."
+  },
+  {
+    "id": "carolina-herrera-good-girl",
+    "brand": "Carolina Herrera",
+    "name": "Good Girl",
+    "subtitle": "Eau de Parfum",
+    "family": "Floral",
+    "gender": "Mujer",
+    "price": 700000,
+    "featured": false,
+    "image": "/assets/products/carolina-herrera-good-girl.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Almendra",
+        "Café",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Nardo",
+        "Jazmín",
+        "Rosa"
+      ],
+      "baseNotes": [
+        "Haba tonka",
+        "Cacao",
+        "Vainilla",
+        "Praliné"
+      ]
+    },
+    "description": "Atrevida y elegante: almendra y café abren paso al nardo y el jazmín sobre cacao, haba tonka y vainilla. Dulce, intensa e inolvidable."
+  },
+  {
+    "id": "burberry-her",
+    "brand": "Burberry",
+    "name": "Her",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Frutal",
+    "gender": "Mujer",
+    "price": 540000,
+    "featured": false,
+    "image": "/assets/products/burberry-her.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Fresa",
+        "Frambuesa",
+        "Mora",
+        "Cereza"
+      ],
+      "heartNotes": [
+        "Jazmín",
+        "Violeta"
+      ],
+      "baseNotes": [
+        "Almizcle",
+        "Vainilla",
+        "Ámbar",
+        "Pachulí"
+      ]
+    },
+    "description": "Un estallido de frutos rojos: fresa, frambuesa, mora y cereza con jazmín y violeta sobre almizcle y vainilla. Jugoso, alegre y moderno."
+  },
+  {
+    "id": "bharara-rose",
+    "brand": "Bharara",
+    "name": "Rose",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Floral",
+    "gender": "Mujer",
+    "price": 652000,
+    "featured": false,
+    "image": "/assets/products/bharara-rose.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Bergamota",
+        "Pimienta rosa",
+        "Pera"
+      ],
+      "heartNotes": [
+        "Rosa turca",
+        "Peonía",
+        "Jazmín"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Ámbar",
+        "Cashmeran",
+        "Almizcle"
+      ]
+    },
+    "description": "Un ramo de lujo: bergamota, pimienta rosa y pera abren un corazón de rosa turca y peonía sobre vainilla y ámbar. Romántico y sofisticado."
+  },
+  {
+    "id": "bharara-bleu",
+    "brand": "Bharara",
+    "name": "Bleu",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Cítrica",
+    "gender": "Unisex",
+    "price": 440000,
+    "featured": false,
+    "image": "/assets/products/bharara-bleu.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Naranja",
+        "Limón",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Frutos rojos"
+      ],
+      "baseNotes": [
+        "Almizcle blanco",
+        "Ámbar",
+        "Vainilla"
+      ]
+    },
+    "description": "Frescura vibrante: naranja, limón y bergamota con frutos rojos sobre almizcle blanco, ámbar y vainilla. Limpio, alegre y para todos los días."
+  },
+  {
+    "id": "bharara-chocolate",
+    "brand": "Bharara",
+    "name": "Chocolate",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Gourmand",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/bharara-chocolate.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Chocolate",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Vainilla",
+        "Avellana"
+      ],
+      "baseNotes": [
+        "Sándalo",
+        "Cedro"
+      ]
+    },
+    "description": "Para los amantes del dulce: chocolate y bergamota con vainilla y avellana sobre sándalo y cedro. Gourmand, cálido y envolvente."
+  },
+  {
+    "id": "bharara-king-soleil",
+    "brand": "Bharara",
+    "name": "King Soleil",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Gourmand",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/bharara-king-soleil.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Naranja",
+        "Bergamota",
+        "Limón",
+        "Frutos rojos"
+      ],
+      "heartNotes": [
+        "Jazmín",
+        "Sándalo"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Chocolate",
+        "Avellana",
+        "Benjuí"
+      ]
+    },
+    "description": "El rey bajo el sol: cítricos y frutos rojos con jazmín y sándalo sobre vainilla, chocolate y avellana. Luminoso, dulce y magnético."
+  },
+  {
+    "id": "armani-acqua-di-gio-profondo",
+    "brand": "Giorgio Armani",
+    "name": "Acqua di Giò Profondo",
+    "subtitle": "Parfum",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/armani-acqua-di-gio-profondo.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Notas marinas",
+        "Bergamota",
+        "Mandarina verde"
+      ],
+      "heartNotes": [
+        "Lavanda",
+        "Hoja de violeta",
+        "Romero",
+        "Ciprés"
+      ],
+      "baseNotes": [
+        "Pachulí",
+        "Vetiver",
+        "Almizcle"
+      ]
+    },
+    "description": "Lo más profundo del mar: notas marinas, bergamota y mandarina verde con lavanda y romero sobre pachulí y vetiver. Intenso, mineral y elegante."
+  },
+  {
+    "id": "armani-acqua-di-gio-profumo",
+    "brand": "Giorgio Armani",
+    "name": "Acqua di Giò Profumo",
+    "subtitle": "Parfum",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/armani-acqua-di-gio-profumo.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Notas marinas",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Geranio",
+        "Salvia",
+        "Romero"
+      ],
+      "baseNotes": [
+        "Incienso",
+        "Pachulí"
+      ]
+    },
+    "description": "El mar de noche: notas marinas y bergamota con geranio y salvia sobre incienso y pachulí. Oscuro, aromático y muy masculino."
+  },
+  {
+    "id": "armani-acqua-di-gio",
+    "brand": "Giorgio Armani",
+    "name": "Acqua di Giò",
+    "subtitle": "Eau de Parfum - 125 ml",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "price": 562000,
+    "featured": false,
+    "image": "/assets/products/armani-acqua-di-gio.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Mandarina verde",
+        "Notas marinas"
+      ],
+      "heartNotes": [
+        "Salvia",
+        "Lavanda",
+        "Geranio"
+      ],
+      "baseNotes": [
+        "Vetiver",
+        "Pachulí"
+      ]
+    },
+    "description": "El clásico del Mediterráneo: mandarina verde y notas marinas con salvia y lavanda sobre vetiver y pachulí. Fresco, limpio y atemporal."
+  },
+  {
+    "id": "armaf-odyssey-marshmallow",
+    "brand": "Armaf",
+    "name": "Odyssey Marshmallow",
+    "subtitle": "Eau de Parfum",
+    "family": "Gourmand",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/armaf-odyssey-marshmallow.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Malvavisco",
+        "Vainilla",
+        "Caramelo"
+      ],
+      "heartNotes": [
+        "Flores blancas",
+        "Haba tonka"
+      ],
+      "baseNotes": [
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "description": "Un antojo dulce: malvavisco, vainilla y caramelo con flores blancas y haba tonka sobre ámbar y almizcle. Suave, tierno y adictivo."
+  },
+  {
+    "id": "armaf-odyssey-go-mango",
+    "brand": "Armaf",
+    "name": "Odyssey Go Mango",
+    "subtitle": "Eau de Parfum",
+    "family": "Frutal",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/armaf-odyssey-go-mango.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Limón",
+        "Jengibre",
+        "Pimienta rosa"
+      ],
+      "heartNotes": [
+        "Mango",
+        "Haba tonka"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Ámbar",
+        "Almizcle"
+      ]
+    },
+    "description": "Verano tropical: limón, jengibre y pimienta rosa con mango jugoso sobre vainilla y ámbar. Frutal, chispeante y muy alegre."
+  },
+  {
+    "id": "armaf-odyssey-mega",
+    "brand": "Armaf",
+    "name": "Odyssey Mega",
+    "subtitle": "Eau de Parfum - Edición limitada",
+    "family": "Amaderada",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/armaf-odyssey-mega.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Bergamota",
+        "Limón",
+        "Menta"
+      ],
+      "heartNotes": [
+        "Lavanda",
+        "Rosa",
+        "Canela"
+      ],
+      "baseNotes": [
+        "Cuero",
+        "Cedro",
+        "Pachulí"
+      ]
+    },
+    "description": "Energía especiada: bergamota, limón y menta con lavanda y canela sobre cuero, cedro y pachulí. Potente, fresco y masculino. Edición limitada."
+  },
+  {
+    "id": "ariana-grande-mod-blush",
+    "brand": "Ariana Grande",
+    "name": "MOD Blush",
+    "subtitle": "Eau de Parfum",
+    "family": "Frutal",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/ariana-grande-mod-blush.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Maracuyá",
+        "Bergamota",
+        "Frambuesa",
+        "Pimienta rosa"
+      ],
+      "heartNotes": [
+        "Magnolia",
+        "Rosa",
+        "Pera"
+      ],
+      "baseNotes": [
+        "Ambroxan",
+        "Notas amaderadas",
+        "Almizcle"
+      ]
+    },
+    "description": "Rosado y coqueto: maracuyá, frambuesa y bergamota con magnolia, rosa y pera sobre maderas suaves y almizcle. Frutal, luminoso y juvenil."
+  },
+  {
+    "id": "ariana-grande-mod-vanilla",
+    "brand": "Ariana Grande",
+    "name": "MOD Vanilla",
+    "subtitle": "Eau de Parfum",
+    "family": "Gourmand",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/ariana-grande-mod-vanilla.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Fresia",
+        "Ciruela",
+        "Almizcle"
+      ],
+      "heartNotes": [
+        "Iris",
+        "Praliné",
+        "Jazmín"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Manteca de cacao"
+      ]
+    },
+    "description": "Vainilla moderna: fresia y ciruela con iris y praliné blanco sobre vainilla absoluta y manteca de cacao. Cremoso, dulce y sofisticado."
+  },
+  {
+    "id": "lacoste-l1212-blanc",
+    "brand": "Lacoste",
+    "name": "L.12.12 Blanc",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "price": 320000,
+    "featured": false,
+    "image": "/assets/products/lacoste-l1212-blanc.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Toronja",
+        "Romero",
+        "Cardamomo"
+      ],
+      "heartNotes": [
+        "Nardo",
+        "Ylang-ylang"
+      ],
+      "baseNotes": [
+        "Cedro",
+        "Gamuza",
+        "Vetiver"
+      ]
+    },
+    "description": "Como una camisa blanca recién planchada: toronja, romero y cardamomo con nardo sobre cedro y gamuza. Limpio, ligero y elegante."
+  },
+  {
+    "id": "lacoste-l1212-rouge",
+    "brand": "Lacoste",
+    "name": "L.12.12 Rouge",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Amaderada",
+    "gender": "Hombre",
+    "price": 320000,
+    "featured": false,
+    "image": "/assets/products/lacoste-l1212-rouge.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Jengibre",
+        "Cardamomo",
+        "Pimienta negra"
+      ],
+      "heartNotes": [
+        "Té rooibos"
+      ],
+      "baseNotes": [
+        "Madera de acacia",
+        "Benjuí"
+      ]
+    },
+    "description": "Energía en rojo: jengibre, cardamomo y pimienta negra con té rooibos sobre madera de acacia y benjuí. Especiado, dinámico y seguro."
+  },
+  {
+    "id": "lacoste-essential",
+    "brand": "Lacoste",
+    "name": "Essential",
+    "subtitle": "Eau de Toilette - 125 ml",
+    "family": "Aromática",
+    "gender": "Hombre",
+    "price": 340000,
+    "featured": false,
+    "image": "/assets/products/lacoste-essential.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Hoja de tomate",
+        "Mandarina",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Pimienta negra",
+        "Rosa"
+      ],
+      "baseNotes": [
+        "Sándalo",
+        "Almizcle",
+        "Pachulí"
+      ]
+    },
+    "description": "Frescura verde: hoja de tomate, mandarina y bergamota con pimienta negra y rosa sobre sándalo y almizcle. Natural, enérgico y diferente."
+  },
+  {
+    "id": "lattafa-afeef",
+    "brand": "Lattafa",
+    "name": "Afeef",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Floral",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/lattafa-afeef.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Bergamota",
+        "Pimienta rosa",
+        "Durazno"
+      ],
+      "heartNotes": [
+        "Jazmín",
+        "Flor de azahar",
+        "Nardo"
+      ],
+      "baseNotes": [
+        "Sándalo",
+        "Ámbar",
+        "Praliné",
+        "Pachulí"
+      ]
+    },
+    "description": "Joya de lujo oriental: durazno, bergamota y pimienta rosa con jazmín, azahar y nardo sobre sándalo, ámbar y praliné. Floral, cálido y opulento."
+  },
+  {
+    "id": "lattafa-yara-moi",
+    "brand": "Lattafa",
+    "name": "Yara Moi",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Floral",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/lattafa-yara-moi.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Pera",
+        "Pimienta rosa",
+        "Grosella negra"
+      ],
+      "heartNotes": [
+        "Nardo",
+        "Jazmín",
+        "Almendra"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Cashmeran",
+        "Pachulí"
+      ]
+    },
+    "description": "La Yara más elegante: pera, pimienta rosa y grosella negra con nardo, jazmín y almendra sobre vainilla. Floral, cremoso y femenino."
+  },
+  {
+    "id": "lattafa-pride-shaheen-gold",
+    "brand": "Lattafa",
+    "name": "Pride Shaheen Gold",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Frutal",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/lattafa-pride-shaheen-gold.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Piña",
+        "Toronja"
+      ],
+      "heartNotes": [
+        "Higo",
+        "Lavanda"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Haba tonka",
+        "Pachulí"
+      ]
+    },
+    "description": "Dorado y frutal: piña y toronja con higo y lavanda sobre vainilla, haba tonka y pachulí. Dulce, fresco y con mucha presencia."
+  },
+  {
+    "id": "moschino-toy-2-pearl",
+    "brand": "Moschino",
+    "name": "Toy 2 Pearl",
+    "subtitle": "Eau de Parfum - 50 ml",
+    "family": "Cítrica",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/moschino-toy-2-pearl.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Limón",
+        "Orégano"
+      ],
+      "heartNotes": [
+        "Jazmín",
+        "Fresia",
+        "Vetiver"
+      ],
+      "baseNotes": [
+        "Ciprés",
+        "Almizcle"
+      ]
+    },
+    "description": "Brillo de perla: limón y un toque de orégano con jazmín y fresia sobre ciprés y almizcle. Fresco, cítrico y luminoso."
+  },
+  {
+    "id": "moschino-toy-boy",
+    "brand": "Moschino",
+    "name": "Toy Boy",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Amaderada",
+    "gender": "Hombre",
+    "price": 410000,
+    "featured": false,
+    "image": "/assets/products/moschino-toy-boy.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Pimienta rosa",
+        "Pera",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Rosa",
+        "Magnolia",
+        "Nuez moscada",
+        "Clavo"
+      ],
+      "baseNotes": [
+        "Cashmeran",
+        "Vetiver",
+        "Notas amaderadas"
+      ]
+    },
+    "description": "Juguetón y seductor: pimienta rosa, pera y bergamota con rosa y especias sobre cashmeran y vetiver. Especiado, moderno y con carácter."
+  },
+  {
+    "id": "orientica-royal-bleu",
+    "brand": "Orientica",
+    "name": "Royal Bleu",
+    "subtitle": "Eau de Parfum",
+    "family": "Aromática",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/orientica-royal-bleu.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Lavanda",
+        "Bergamota",
+        "Mandarina",
+        "Manzana verde"
+      ],
+      "heartNotes": [
+        "Violeta",
+        "Jazmín",
+        "Geranio",
+        "Cardamomo"
+      ],
+      "baseNotes": [
+        "Pachulí",
+        "Sándalo",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "description": "Realeza en azul: lavanda, bergamota y manzana verde con violeta y cardamomo sobre pachulí, sándalo y vainilla. Aromático, fresco y majestuoso."
+  },
+  {
+    "id": "orientica-royal-amber",
+    "brand": "Orientica",
+    "name": "Royal Amber",
+    "subtitle": "Eau de Parfum",
+    "family": "Ámbar",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/orientica-royal-amber.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Bergamota",
+        "Notas verdes"
+      ],
+      "heartNotes": [
+        "Melón",
+        "Piña",
+        "Ámbar"
+      ],
+      "baseNotes": [
+        "Notas amaderadas",
+        "Almizcle",
+        "Vainilla"
+      ]
+    },
+    "description": "Lujo dorado: bergamota y notas verdes con melón, piña y ámbar sobre almizcle, vainilla y maderas. Dulce, frutal e imponente."
+  },
+  {
+    "id": "orientica-amber-noir",
+    "brand": "Orientica",
+    "name": "Amber Noir",
+    "subtitle": "Eau de Parfum",
+    "family": "Ámbar",
+    "gender": "Unisex",
+    "featured": false,
+    "image": "/assets/products/orientica-amber-noir.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Elemí",
+        "Higo"
+      ],
+      "heartNotes": [
+        "Iris",
+        "Ámbar"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Notas amaderadas",
+        "Almizcle"
+      ]
+    },
+    "description": "Misterio en negro: elemí e higo con iris y ámbar sobre vainilla y maderas. Oscuro, cálido y sofisticado, para la noche."
+  },
+  {
+    "id": "rabanne-1-million-black",
+    "brand": "Rabanne",
+    "name": "1 Million Black",
+    "subtitle": "Eau de Parfum - 100 ml",
+    "family": "Ámbar",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/rabanne-1-million-black.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Piña",
+        "Naranja roja",
+        "Cardamomo"
+      ],
+      "heartNotes": [
+        "Vainilla",
+        "Coco",
+        "Salvia"
+      ],
+      "baseNotes": [
+        "Madera de ébano",
+        "Pachulí",
+        "Haba tonka"
+      ]
+    },
+    "description": "El lado oscuro del oro: piña asada, naranja roja y cardamomo con vainilla y coco sobre madera de ébano y pachulí. Intenso, dulce y magnético."
+  },
+  {
+    "id": "paco-rabanne-1-million",
+    "brand": "Paco Rabanne",
+    "name": "1 Million",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Ámbar",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/paco-rabanne-1-million.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Toronja",
+        "Menta",
+        "Mandarina"
+      ],
+      "heartNotes": [
+        "Rosa",
+        "Canela"
+      ],
+      "baseNotes": [
+        "Cuero",
+        "Ámbar",
+        "Pachulí"
+      ]
+    },
+    "description": "Un lingote de oro: toronja, menta y mandarina con rosa y canela sobre cuero y ámbar. Dulce, especiado y lleno de seguridad."
+  },
+  {
+    "id": "paco-rabanne-1-million-lucky",
+    "brand": "Paco Rabanne",
+    "name": "1 Million Lucky",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Amaderada",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/paco-rabanne-1-million-lucky.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Ciruela",
+        "Toronja",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Avellana",
+        "Miel",
+        "Cedro"
+      ],
+      "baseNotes": [
+        "Madera de ámbar",
+        "Pachulí",
+        "Musgo de roble",
+        "Vetiver"
+      ]
+    },
+    "description": "Para los que tientan a la suerte: ciruela, toronja y bergamota con avellana y miel sobre maderas y pachulí. Dulce, fresco y adictivo."
+  },
+  {
+    "id": "paco-rabanne-invictus-victory",
+    "brand": "Paco Rabanne",
+    "name": "Invictus Victory",
+    "subtitle": "Eau de Parfum Extrême - 100 ml",
+    "family": "Ámbar",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/paco-rabanne-invictus-victory.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Limón",
+        "Pimienta rosa"
+      ],
+      "heartNotes": [
+        "Incienso",
+        "Lavanda"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Haba tonka",
+        "Ámbar"
+      ]
+    },
+    "description": "La victoria más intensa: limón y pimienta rosa con incienso y lavanda sobre vainilla, haba tonka y ámbar. Cálido, potente y seductor."
+  },
+  {
+    "id": "perry-ellis-360-women",
+    "brand": "Perry Ellis",
+    "name": "360° for Women",
+    "subtitle": "Eau de Toilette - 100 ml",
+    "family": "Floral",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/perry-ellis-360-women.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Mandarina",
+        "Bergamota",
+        "Flor de loto"
+      ],
+      "heartNotes": [
+        "Rosa",
+        "Jazmín",
+        "Lirio"
+      ],
+      "baseNotes": [
+        "Sándalo",
+        "Almizcle",
+        "Ámbar"
+      ]
+    },
+    "description": "Un clásico ligero: mandarina, bergamota y flor de loto con rosa y jazmín sobre sándalo y almizcle. Fresco, floral y fácil de llevar."
+  },
+  {
+    "id": "valentino-donna-born-in-roma-intense",
+    "brand": "Valentino",
+    "name": "Donna Born in Roma Intense",
+    "subtitle": "Eau de Parfum Intense - 100 ml",
+    "family": "Floral",
+    "gender": "Mujer",
+    "featured": false,
+    "image": "/assets/products/valentino-donna-born-in-roma-intense.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Mandarina",
+        "Bergamota",
+        "Grosella negra"
+      ],
+      "heartNotes": [
+        "Jazmín",
+        "Té de jazmín"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Benjuí"
+      ]
+    },
+    "description": "Roma de noche: mandarina, bergamota y grosella negra con un corazón de jazmín sobre vainilla y benjuí. Floral, intenso y sensual."
+  },
+  {
+    "id": "valentino-uomo-born-in-roma-intense",
+    "brand": "Valentino",
+    "name": "Uomo Born in Roma Intense",
+    "subtitle": "Eau de Parfum Intense - 100 ml",
+    "family": "Ámbar",
+    "gender": "Hombre",
+    "featured": false,
+    "image": "/assets/products/valentino-uomo-born-in-roma-intense.jpg",
+    "olfactoryPyramid": {
+      "topNotes": [
+        "Mandarina",
+        "Jengibre",
+        "Bergamota"
+      ],
+      "heartNotes": [
+        "Lavanda",
+        "Salvia"
+      ],
+      "baseNotes": [
+        "Vainilla",
+        "Vetiver"
+      ]
+    },
+    "description": "Rebeldía elegante: mandarina, jengibre y bergamota con lavanda sobre una vainilla intensa y vetiver. Cálido, ambarado y seductor."
   }
 ]

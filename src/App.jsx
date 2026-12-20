@@ -40,6 +40,9 @@ const STORE_HASHES = ['#coleccion', '#promociones', '#nosotros'];
 // La intro se salta si el sistema pide menos movimiento.
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Un perfume con "hidden": true sigue en el catálogo pero no sale en la tienda.
+const isForSale = (p) => !p.hidden;
+
 export default function App() {
   const [products, setProducts] = useState([]);
   const [loadError, setLoadError] = useState('');
@@ -69,7 +72,7 @@ export default function App() {
     getProducts()
       .then((list) => {
         setProducts(list);
-        setCart(loadCart(list));
+        setCart(loadCart(list.filter(isForSale)));
         setCartLoaded(true);
       })
       .catch((err) => setLoadError(err.message));
@@ -86,18 +89,22 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [hash]);
 
+  // La tienda solo muestra los perfumes que no están ocultos ("hidden": true en el catálogo, p. ej.
+  // mientras falta su precio real). El panel de admin sigue viendo y guardando todos.
+  const shop = useMemo(() => products.filter(isForSale), [products]);
+
   // Si el catálogo cambia (p. ej. un precio editado), la bolsa usa los datos nuevos
-  // y suelta los perfumes que ya no existen.
+  // y suelta los perfumes que ya no existen o que se ocultaron.
   useEffect(() => {
     setCart((items) =>
       items
         .map((i) => ({
           ...i,
-          product: products.find((p) => p.id === i.product.id),
+          product: shop.find((p) => p.id === i.product.id),
         }))
         .filter((i) => i.product),
     );
-  }, [products]);
+  }, [shop]);
 
   // No guardar hasta haber leído la bolsa guardada, o se borraría con la bolsa vacía inicial.
   useEffect(() => {
@@ -113,10 +120,10 @@ export default function App() {
   const visible = useMemo(() => {
     // "Ordenar por" también elige una nota de esencia: entonces filtra por ella y deja el orden destacado.
     const note = sortBy.startsWith(NOTE_PREFIX) ? sortBy.slice(NOTE_PREFIX.length) : null;
-    return sortProducts(filterProducts(products, gender, note), note ? 'featured' : sortBy);
-  }, [products, gender, sortBy]);
-  const topNotes = useMemo(() => getTopNotes(products), [products]);
-  const offers = useMemo(() => getOffers(products), [products]);
+    return sortProducts(filterProducts(shop, gender, note), note ? 'featured' : sortBy);
+  }, [shop, gender, sortBy]);
+  const topNotes = useMemo(() => getTopNotes(shop), [shop]);
+  const offers = useMemo(() => getOffers(shop), [shop]);
 
   // Cada tamaño es una línea aparte en la bolsa; el mismo perfume y tamaño suma uno.
   const addToCart = useCallback((product, ml = DEFAULT_SIZE) => {
@@ -282,7 +289,7 @@ export default function App() {
       ) : (
         <main className="flex-1">
           {/* Los filtros van en la portada, debajo de "Nuestra colección". */}
-          <CollectionHero products={products} onExplore={openDetail}>
+          <CollectionHero products={shop} onExplore={openDetail}>
             <ControlBar
               resultCount={visible.length}
               gender={gender}

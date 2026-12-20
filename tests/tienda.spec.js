@@ -14,7 +14,8 @@ test('el inicio muestra el logo y el botón Catálogo lleva a la colección', as
 });
 
 test('la colección carga los perfumes y filtra por Dama y Caballero', async ({ page }) => {
-  const catalogo = await (await page.request.get('/catalog.json')).json();
+  // Los perfumes con "hidden": true no salen en la tienda.
+  const catalogo = (await (await page.request.get('/catalog.json')).json()).filter((p) => !p.hidden);
   const cuenta = (genero) => catalogo.filter((p) => p.gender === genero || p.gender === 'Unisex').length;
 
   await page.goto('/#coleccion');
@@ -57,7 +58,11 @@ test('el encabezado lleva a Promociones y a Nosotros', async ({ page }) => {
   await secciones.getByRole('link', { name: 'Promociones' }).click();
   await expect(page).toHaveURL(/#promociones/);
   await expect(page.getByRole('heading', { name: 'Promociones', level: 1 })).toBeVisible();
-  await expect(page.locator('article').first()).toContainText('Oferta');
+  // Con ofertas en el catálogo salen sus tarjetas; sin ninguna, el aviso de que no hay.
+  const catalogo = (await (await page.request.get('/catalog.json')).json()).filter((p) => !p.hidden);
+  const hayOfertas = catalogo.some((p) => p.offerPrice && p.price && p.offerPrice < p.price);
+  if (hayOfertas) await expect(page.locator('article').first()).toContainText('Oferta');
+  else await expect(page.getByRole('heading', { name: /muy pronto/ })).toBeVisible();
   // La colección ya no está en esta vista.
   await expect(page.getByRole('region', { name: 'Perfumes' })).toHaveCount(0);
 

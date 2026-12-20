@@ -8,7 +8,8 @@ import { useI18n } from '../../i18n/I18n.jsx';
 export default function Price({ product, ml = DEFAULT_SIZE, qty = 1, className = '' }) {
   const { t } = useI18n();
   const price = sizePrice(product, ml);
-  if (!price) return null;
+  // Sin precio en el catálogo todavía: se pide por WhatsApp y ahí se cotiza.
+  if (!price) return <p className={`text-[0.8em] text-muted ${className}`}>{t('price.ask')}</p>;
   const onOffer = price.now < price.before;
 
   return (

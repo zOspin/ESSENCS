@@ -33,7 +33,8 @@ export default function SizeOptions({ product, value, onChange, name }) {
                 {ml}
                 <span className="ms-1 font-ui text-[13px] uppercase tracking-[0.06em]">ml</span>
               </span>
-              <Price product={product} ml={ml} className="justify-center gap-x-1.5 text-[13px] sm:text-sm" />
+              {/* Sin precio no se repite "Consultar precio" en cada tamaño: ya sale arriba. */}
+              {product.price && <Price product={product} ml={ml} className="justify-center gap-x-1.5 text-[13px] sm:text-sm" />}
             </label>
           );
         })}
