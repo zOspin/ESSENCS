@@ -78,6 +78,7 @@ export default function ProductForm({ product, products, onSave, onClose }) {
         // Vacío o 0 = sin precio / sin oferta (JSON omite los undefined).
         price: Number(form.price) || undefined,
         offerPrice: Number(form.offerPrice) || undefined,
+        soon: form.soon || undefined,
         image,
         olfactoryPyramid: hasNotes ? pyramid : null,
       });
@@ -174,6 +175,10 @@ export default function ProductForm({ product, products, onSave, onClose }) {
             <label className="flex items-center gap-3 self-end pb-2 text-sm text-soft">
               <input type="checkbox" checked={form.featured} onChange={set('featured')} className="h-4 w-4 accent-gold" />
               Destacado
+            </label>
+            <label className="flex items-center gap-3 self-end pb-2 text-sm text-soft">
+              <input type="checkbox" checked={Boolean(form.soon)} onChange={set('soon')} className="h-4 w-4 accent-gold" />
+              Próximamente (se ve sin precio ni compra)
             </label>
           </div>
         </div>

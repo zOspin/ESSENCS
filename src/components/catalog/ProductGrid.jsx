@@ -1,16 +1,12 @@
 import { useEffect, useRef } from 'react';
 import ProductCard from './ProductCard.jsx';
+import SoonCard from './SoonCard.jsx';
 import Button from '../common/Button.jsx';
 import { useI18n } from '../../i18n/I18n.jsx';
 
 // Retraso de cada tarjeta dentro de una misma tanda (las que entran juntas en pantalla):
 // huecos que se acortan, para que la fila llegue como una ola y no como una fila de espera.
 const WAVE_MS = [0, 90, 160, 210, 250, 280];
-
-// Piezas anchas que cortan la cuadrícula: la primera abre la colección y otra, con la foto al otro
-// lado, la parte en dos. Solo cuando hay perfumes suficientes para que sigan siendo una pausa.
-const FEATURES = { 0: false, 10: true };
-const MIN_FOR_FEATURES = 8;
 
 export default function ProductGrid({ products, onExplore, onAddToCart, onResetFilters }) {
   const gridRef = useRef(null);
@@ -51,21 +47,16 @@ export default function ProductGrid({ products, onExplore, onAddToCart, onResetF
   }
 
   return (
+    // Una pared de hornacinas iguales, cuatro por fila en computador.
     // items-start: al desplegar "Ver más" solo crece esa tarjeta, no toda la fila.
-    <div ref={gridRef} className="grid items-start gap-x-6 gap-y-16 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-20">
-      {products.map((product, i) => {
-        const feature = products.length >= MIN_FOR_FEATURES && i in FEATURES;
-        return (
-          <ProductCard
-            key={product.id}
-            product={product}
-            feature={feature}
-            flip={feature && FEATURES[i]}
-            onExplore={onExplore}
-            onAddToCart={onAddToCart}
-          />
-        );
-      })}
+    <div ref={gridRef} className="grid grid-cols-2 items-start gap-x-3 gap-y-12 sm:gap-x-6 sm:gap-y-16 lg:grid-cols-4 lg:gap-x-7 lg:gap-y-20">
+      {products.map((product) =>
+        product.soon ? (
+          <SoonCard key={product.id} product={product} />
+        ) : (
+          <ProductCard key={product.id} product={product} onExplore={onExplore} onAddToCart={onAddToCart} />
+        ),
+      )}
     </div>
   );
 }

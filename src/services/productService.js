@@ -9,13 +9,25 @@ export async function getProducts() {
 
 // `gender` en null = todos. Los unisex entran tanto en Dama como en Caballero.
 // `note` en null = cualquiera; si no, solo los perfumes que llevan esa nota (salida, corazón o fondo).
-export function filterProducts(products, gender = null, note = null) {
+// `query`: texto del buscador; cada palabra debe estar en la marca o el nombre, sin importar tildes.
+export function filterProducts(products, gender = null, note = null, query = '') {
+  const words = plain(query).split(/\s+/).filter(Boolean);
   return products.filter((p) => {
     if (gender && p.gender !== gender && p.gender !== 'Unisex') return false;
     if (note && !getNotes(p).includes(note)) return false;
+    if (words.length) {
+      const text = plain(`${p.brand ?? ''} ${p.name}`);
+      if (!words.every((w) => text.includes(w))) return false;
+    }
     return true;
   });
 }
+
+const plain = (s) =>
+  s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase();
 
 // Todas las notas de un perfume (salida, corazón y fondo), sin repetir.
 export function getNotes(product) {
@@ -39,9 +51,12 @@ export function getOffers(products) {
   return products.filter((p) => p.offerPrice && p.price && p.offerPrice < p.price);
 }
 
+// Los que están por llegar ("soon") van siempre al final, después de los que ya se pueden comprar.
 export function sortProducts(products, sortBy) {
   const list = [...products];
-  return list.sort((a, b) => Number(b.featured) - Number(a.featured));
+  return list.sort(
+    (a, b) => Number(Boolean(a.soon)) - Number(Boolean(b.soon)) || Number(b.featured) - Number(a.featured),
+  );
 }
 
 // Total de la bolsa con el precio de hoy (el de oferta si lo hay).
