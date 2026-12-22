@@ -34,6 +34,19 @@ test('la colección carga los perfumes y filtra por Dama y Caballero', async ({ 
   await expect(tarjetas).toHaveCount(catalogo.length);
 });
 
+test('los perfumes por llegar salen al final como "Próximamente", sin precio ni compra', async ({ page }) => {
+  await page.goto('/#coleccion');
+  const catalogo = await (await page.request.get('/catalog.json')).json();
+  const tarjetas = page.getByRole('region', { name: 'Perfumes' }).locator('article');
+  const pronto = tarjetas.filter({ hasText: 'Próximamente' });
+  const cuantos = catalogo.filter((p) => p.soon && !p.hidden).length;
+  await expect(pronto).toHaveCount(cuantos);
+  if (!cuantos) return;
+  await expect(tarjetas.last()).toContainText('Próximamente');
+  await expect(pronto.getByRole('button')).toHaveCount(0);
+  await expect(pronto.filter({ hasText: '$' })).toHaveCount(0);
+});
+
 test('"Ordenar por" filtra por nota de esencia y las tarjetas muestran el precio', async ({ page }) => {
   await page.goto('/#coleccion');
   const tarjetas = page.getByRole('region', { name: 'Perfumes' }).locator('article');
@@ -60,7 +73,7 @@ test('el encabezado lleva a Promociones y a Nosotros', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Promociones', level: 1 })).toBeVisible();
   // Con ofertas en el catálogo salen sus tarjetas; sin ninguna, el aviso de que no hay.
   const catalogo = (await (await page.request.get('/catalog.json')).json()).filter((p) => !p.hidden);
-  const hayOfertas = catalogo.some((p) => p.offerPrice && p.price && p.offerPrice < p.price);
+  const hayOfertas = catalogo.some((p) => !p.soon && p.offerPrice && p.price && p.offerPrice < p.price);
   if (hayOfertas) await expect(page.locator('article').first()).toContainText('Oferta');
   else await expect(page.getByRole('heading', { name: /muy pronto/ })).toBeVisible();
   // La colección ya no está en esta vista.
@@ -143,7 +156,42 @@ test('añadir a la bolsa pide el tamaño (5, 10 o 100 ml) y la bolsa lo muestra'
   await expect(bag.getByRole('listitem')).toHaveCount(2);
   await expect(bag.getByText('10 ml', { exact: true })).toBeVisible();
   await expect(bag.getByText('100 ml', { exact: true })).toBeVisible();
-  await expect(page.getByRole('button', { name: /Pedir por WhatsApp/i })).toBeVisible();
+  await expect(page.getByRole('button', { name: /Recibir asesoría por WhatsApp/i })).toBeVisible();
+});
+
+test('la barra de abajo, "Preguntar" y "Avísame" llevan a WhatsApp con el perfume escrito', async ({ page }) => {
+  await page.goto('/#coleccion');
+  const mensaje = async (link) => new URL(await link.getAttribute('href')).searchParams.get('text');
+  const asesor = page.getByRole('link', { name: 'Hablar con un asesor' });
+  const tarjeta = page.getByRole('region', { name: 'Perfumes' }).locator('article').first();
+  const nombre = (await tarjeta.getByRole('heading').innerText()).trim();
+  await expect(asesor).toHaveCount(0);
+
+  await tarjeta.getByRole('button', { name: 'Ver detalles', exact: true }).click();
+  const ficha = page.getByRole('dialog');
+  expect((await mensaje(ficha.getByRole('link', { name: 'Preguntar' }))).toLowerCase()).toContain(nombre.toLowerCase());
+  await ficha.getByRole('button', { name: 'Añadir a la bolsa' }).click();
+  await expect(ficha).toHaveCount(0);
+
+  await expect(asesor).toBeVisible();
+  const texto = await mensaje(asesor);
+  expect(texto).toContain('asesoría');
+  expect(texto.toLowerCase()).toContain(nombre.toLowerCase());
+
+  const avisame = page.getByRole('link', { name: /^Avísame/ }).first();
+  expect(await mensaje(avisame)).toContain('avísenme');
+});
+
+test('el buscador encuentra por marca o nombre, sin importar tildes', async ({ page }) => {
+  await page.goto('/#coleccion');
+  const tarjetas = page.getByRole('region', { name: 'Perfumes' }).locator('article');
+  await expect(tarjetas.first()).toBeVisible();
+  const total = await tarjetas.count();
+  await page.getByRole('searchbox').fill('VERSÁCE eros');
+  await expect.poll(() => tarjetas.count()).toBeLessThan(total);
+  await expect(tarjetas.first()).toContainText(/eros/i);
+  await page.getByRole('searchbox').fill('');
+  await expect(tarjetas).toHaveCount(total);
 });
 
 test('captura de la colección', async ({ page }, testInfo) => {
@@ -156,8 +204,7 @@ test('el tema claro/oscuro y el idioma cambian la tienda y se recuerdan', async 
   await page.goto('/#coleccion');
   const html = page.locator('html');
 
-  // Tema: sol = claro, luna = oscuro.
-  await page.getByRole('radio', { name: 'Claro' }).click();
+  // Tema: cada visita abre en claro (sol); la luna lo pasa a oscuro.
   await expect(html).toHaveAttribute('data-theme', 'light');
   await expect(page.getByRole('radio', { name: 'Claro' })).toHaveAttribute('aria-checked', 'true');
 
@@ -177,6 +224,13 @@ test('el tema claro/oscuro y el idioma cambian la tienda y se recuerdan', async 
   // Y se puede volver.
   await page.getByRole('radio', { name: 'Dark' }).click();
   await expect(html).not.toHaveAttribute('data-theme', 'light');
+  // En la misma visita el oscuro se conserva; una visita nueva vuelve a abrir en claro.
+  await page.reload();
+  await expect(html).not.toHaveAttribute('data-theme', 'light');
+  const visita = await page.context().newPage();
+  await visita.goto('/');
+  await expect(visita.locator('html')).toHaveAttribute('data-theme', 'light');
+  await visita.close();
   // Chino: el menú también lo trae.
   await page.getByRole('button', { name: /Language/ }).click();
   await page.getByRole('menuitemradio', { name: /中文/ }).click();
