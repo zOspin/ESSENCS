@@ -13,6 +13,17 @@ test('el inicio muestra el logo y el botón Catálogo lleva a la colección', as
   await expect(page.getByRole('button', { name: /Carrito de compras/ })).toBeVisible();
 });
 
+test('entrar al catálogo mientras la intro se desvanece no la repite', async ({ page }) => {
+  // Las pruebas corren con menos movimiento, que omite la intro: aquí hace falta verla.
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  await page.locator('.intro-leave').waitFor({ state: 'attached', timeout: 15_000 });
+  await page.getByRole('link', { name: 'Catálogo', exact: true }).click({ force: true });
+  await expect(page).toHaveURL(/#coleccion/);
+  await expect(page.locator('.intro')).toHaveCount(0, { timeout: 500 });
+  await expect(page.getByRole('heading', { name: /Colección/i })).toBeVisible();
+});
+
 test('la colección carga los perfumes y filtra por Dama y Caballero', async ({ page }) => {
   // Los perfumes con "hidden": true no salen en la tienda.
   const catalogo = (await (await page.request.get('/catalog.json')).json()).filter((p) => !p.hidden);

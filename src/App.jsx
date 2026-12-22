@@ -85,7 +85,13 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onHash = () => setHash(window.location.hash);
+    const onHash = () => {
+      setHash(window.location.hash);
+      // Si se cambia de vista mientras la intro se desvanece, se da por vista: la otra pantalla la
+      // montaría de nuevo y la animación del logo empezaría otra vez.
+      setIntroOpen(false);
+      setHomeReady(true);
+    };
     window.addEventListener('hashchange', onHash);
     return () => window.removeEventListener('hashchange', onHash);
   }, []);
