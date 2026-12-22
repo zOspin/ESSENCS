@@ -2,8 +2,8 @@ import { BRAND } from '../config/constants.js';
 import { formatPrice, fullName, sizePrice } from '../utils/formatters.js';
 import { getCartTotal } from './productService.js';
 
-// El pedido llega por WhatsApp con el tamaño y el precio de cada perfume y el total; ahí se confirman la
-// disponibilidad y el envío. `i18n` (de useI18n) arma el mensaje en el idioma elegido; sin él, en español.
+// La web es el catálogo: la selección llega por WhatsApp (tamaño, precio de cada perfume y total) y
+// ahí un asesor ayuda a elegir y confirma disponibilidad y envío. `i18n` (de useI18n) arma el mensaje en el idioma elegido; sin él, en español.
 export function buildOrderMessage(items, i18n) {
   const t = i18n?.t ?? ((key, ...a) => FALLBACK[key]?.(...a) ?? FALLBACK[key]);
   const subtitle = i18n?.subtitle ?? ((s) => s);
@@ -26,9 +26,9 @@ export function buildOrderMessage(items, i18n) {
 }
 
 const FALLBACK = {
-  'wa.order': (brand) => `Hola ${brand}, quiero hacer este pedido:`,
+  'wa.order': (brand) => `Hola ${brand}, me interesan estos perfumes y quiero asesoría:`,
   'wa.total': 'Total',
-  'wa.confirm': '¿Me confirmas disponibilidad y forma de envío?',
+  'wa.confirm': '¿Me ayudas a elegir y me cuentas disponibilidad y envío?',
 };
 
 // wa.me exige el número solo con dígitos y con indicativo de país (ej. 573001234567).

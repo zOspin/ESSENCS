@@ -8,7 +8,7 @@ export default function SizeOptions({ product, value, onChange, name }) {
   const { t } = useI18n();
   return (
     <fieldset>
-      <legend className="mb-3 font-display text-[15px] font-medium uppercase tracking-[0.14em] text-gold-soft">
+      <legend className="mb-3 text-[13px] font-medium uppercase tracking-[0.2em] text-gold-soft">
         {t('size.title')}
       </legend>
       <div className="grid grid-cols-3 gap-2">

@@ -15,7 +15,13 @@ export default function Overlay({ onClose, align = 'center', label, closing = fa
     };
   }, [onClose]);
 
-  const placement = align === 'right' ? 'justify-end' : 'items-center justify-center p-4';
+  // 'sheet': en el celular sube desde abajo, a todo el ancho (los botones quedan junto al pulgar);
+  // desde sm es una ventana centrada como las demás.
+  const placement = {
+    right: 'justify-end',
+    center: 'items-center justify-center p-4',
+    sheet: 'items-end justify-center sm:items-center sm:p-4',
+  }[align];
 
   return (
     <div

@@ -3,7 +3,7 @@ import Overlay from '../common/Overlay.jsx';
 import CloseButton from '../common/CloseButton.jsx';
 import Button from '../common/Button.jsx';
 import WhatsAppIcon from '../common/WhatsAppIcon.jsx';
-import ProductImage from '../catalog/ProductImage.jsx';
+import Thumb from '../common/Thumb.jsx';
 import Price from '../common/Price.jsx';
 import { getCartCount, getCartTotal } from '../../services/productService.js';
 import { cartKey } from '../../utils/cartStorage.js';
@@ -58,11 +58,7 @@ export default function CartDrawer({ items, onClose, closing, onChangeQty, onRem
                 return (
                   <li key={key} className={`cart-line ${leaving.includes(key) ? 'is-leaving' : ''}`}>
                     <div className="flex min-h-0 gap-4 overflow-hidden rounded-2xl bg-surface-2 p-3">
-                      <ProductImage
-                        product={product}
-                        className="h-24 w-20 shrink-0 overflow-hidden rounded-xl"
-                        imgClassName="p-1"
-                      />
+                      <Thumb product={product} className="h-24 w-24 shrink-0 overflow-hidden rounded-xl" />
                       <div className="flex flex-1 flex-col gap-1">
                         <div className="flex items-start justify-between gap-2">
                           <div>
@@ -125,7 +121,7 @@ export default function CartDrawer({ items, onClose, closing, onChangeQty, onRem
               {total > 0 && (
                 <p className="flex items-baseline justify-between pb-2 text-soft">
                   <span className="text-base">{t('cart.total')}</span>
-                  <span className="font-display text-2xl text-gold-soft tabular-nums">
+                  <span className="text-2xl font-medium text-gold-soft tabular-nums">
                     <bdi key={total} className="price-swap inline-block">
                       {formatPrice(total)}
                     </bdi>
