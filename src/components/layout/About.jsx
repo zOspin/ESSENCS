@@ -15,7 +15,7 @@ const PHONE = BRAND.whatsapp.replace(/^57/, '').replace(/(\d{3})(\d{3})(\d{4})/,
 function Highlighted({ text }) {
   return text.split('*').map((part, i) =>
     i % 2 ? (
-      <em key={i} className="not-italic text-gold-soft">
+      <em key={i} className="font-script text-gold-soft">
         {part}
       </em>
     ) : (
@@ -45,7 +45,7 @@ function Pillar({ numeral, title, text, engraving, delay }) {
           </span>
           <span aria-hidden="true" className="h-px w-10 bg-gold-line" />
         </div>
-        <h2 className="mt-5 font-display text-3xl font-medium tracking-[0.01em] text-gold-soft sm:text-4xl">{title}</h2>
+        <h2 className="mt-5 font-script text-4xl text-gold-soft sm:text-5xl">{title}</h2>
         <p className="mt-5 text-lg leading-relaxed text-soft">{text}</p>
       </div>
     </article>
@@ -70,13 +70,13 @@ export default function About() {
         <RevealTitle
           id="nosotros-titulo"
           lines={[t('about.title')]}
-          className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.05] tracking-[0.01em] text-gold-soft"
+          className="font-serif text-[clamp(3.2rem,6.4vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.005em] text-soft"
         />
         <div aria-hidden="true" className="title-rule rule-grow mt-5 h-[2px] w-44 origin-left sm:w-64" />
 
         {/* Manifiesto: la idea de la marca en grande, con la frase clave en dorado. */}
         <p
-          className="fade-up mt-12 max-w-4xl font-display text-[clamp(1.45rem,2.4vw,2.15rem)] leading-[1.38] text-soft"
+          className="fade-up mt-12 max-w-4xl text-[clamp(1.6rem,2.7vw,2.5rem)] font-semibold leading-[1.3] tracking-[-0.02em] text-soft"
           style={{ '--d': '250ms' }}
         >
           <Highlighted text={t('about.lead')} />

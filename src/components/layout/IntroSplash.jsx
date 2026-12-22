@@ -38,6 +38,8 @@ export default function IntroSplash({ onLeave, onDone }) {
     };
   }, [onDone]);
 
+  const logoSrc = document.documentElement.dataset.theme === 'light' ? BRAND.logoLight : BRAND.logoTransparent;
+
   const skipNow = () => {
     if (leaving) return;
     setLeaving(true);
@@ -46,7 +48,7 @@ export default function IntroSplash({ onLeave, onDone }) {
 
   return (
     <div
-      className={`intro theme-dark fixed inset-0 z-[100] flex cursor-pointer flex-col overflow-hidden bg-ink ${leaving ? 'intro-leave' : ''}`}
+      className={`intro fixed inset-0 z-[100] flex cursor-pointer flex-col overflow-hidden bg-ink ${leaving ? 'intro-leave' : ''}`}
       onClick={skipNow}
       aria-hidden="true"
     >
@@ -56,8 +58,8 @@ export default function IntroSplash({ onLeave, onDone }) {
         <div className="relative grid place-items-center">
           <div className="intro-burst pointer-events-none absolute h-[120%] w-[120%] rounded-full" />
           <div className="intro-logo relative">
-            <img src={BRAND.logoTransparent} alt="" width="720" height="720" className={HOME_LOGO_IMG} />
-            <div className="intro-shine pointer-events-none absolute inset-0" style={{ '--logo': `url(${BRAND.logoTransparent})` }} />
+            <img src={logoSrc} alt="" width="720" height="720" className={HOME_LOGO_IMG} />
+            <div className="intro-shine pointer-events-none absolute inset-0" style={{ '--logo': `url(${logoSrc})` }} />
           </div>
           <div className="intro-line pointer-events-none absolute h-px w-[min(90vw,40rem)]" />
         </div>

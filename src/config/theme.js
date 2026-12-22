@@ -19,7 +19,7 @@ export const theme = {
   },
   fonts: {
     display: "'Cinzel', 'Playfair Display', serif",
-    sans: "'Montserrat', 'Inter', sans-serif",
+    sans: "'Manrope', 'Inter', sans-serif",
   },
   shadows: {
     glow: '0 0 24px rgba(212, 175, 55, 0.35)',

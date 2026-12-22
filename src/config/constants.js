@@ -6,10 +6,12 @@ export const BRAND = {
   whatsapp: '573043373668',
   logo: '/assets/brand/essencs-logo.png',
   // Mismo logo sin el fondo negro, para mostrarlo grande sobre cualquier fondo.
-  logoTransparent: '/assets/brand/essencs-logo-transparente.png',
+  logoTransparent: '/assets/brand/essencs-logo-3d.webp',
+  // El mismo, con el oro más profundo y una sombra suave: para el tema claro.
+  logoLight: '/assets/brand/essencs-logo-3d-claro.webp',
   isotipo: '/assets/brand/essencs-isotipo.png',
   // El isotipo sin el fondo negro: se ve bien en el tema oscuro y en el claro.
-  isotipoTransparent: '/assets/brand/essencs-isotipo-transparente.png',
+  isotipoTransparent: '/assets/brand/essencs-isotipo-3d.webp',
 };
 
 // Catálogo servido desde public/; el panel de administración lo reescribe en desarrollo.

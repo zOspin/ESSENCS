@@ -36,7 +36,7 @@ export default function PerfumeryArt() {
       {WISPS.map((w, i) => (
         <svg
           key={w.x}
-          className="vapor-wisp absolute inset-y-0 h-full w-[220px]"
+          className="vapor-wisp vapor-dark absolute inset-y-0 h-full w-[220px]"
           style={{ left: `calc(${w.x}% - 110px)`, animationDuration: `${w.dur}s`, animationDelay: `${w.delay}s` }}
           viewBox="0 0 220 900"
           preserveAspectRatio="none"
@@ -62,6 +62,22 @@ export default function PerfumeryArt() {
             <path d={w.d} strokeWidth={w.w * 0.1} strokeOpacity="0.5" transform="translate(-10 -90)" />
           </g>
         </svg>
+      ))}
+      {/* Sobre blanco esos hilos finos se perdían (o parecían grietas): ahí el humo son velos
+          tostados ya dibujados, dos dibujos que se alternan y se voltean. */}
+      {WISPS.map((w, i) => (
+        <span
+          key={`claro-${w.x}`}
+          className={`vapor-wisp vapor-light absolute inset-y-0 ${i === 1 || i === 2 ? 'vapor-inner' : ''}`}
+          style={{ left: `${w.x}%`, animationDuration: `${w.dur}s`, animationDelay: `${w.delay}s` }}
+        >
+          <img
+            src={`/assets/brand/humo-${(i % 2) + 1}.webp`}
+            alt=""
+            decoding="async"
+            className={`h-full w-[clamp(190px,25vw,380px)] max-w-none -translate-x-1/2 ${i > 1 ? '-scale-x-100' : ''}`}
+          />
+        </span>
       ))}
     </div>
   );

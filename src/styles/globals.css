@@ -1,5 +1,20 @@
 @import 'tailwindcss';
 
+/* Letras propias de la marca (licencia libre OFL), servidas desde la web. */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('/fonts/bebas-neue.woff2') format('woff2');
+  font-display: swap;
+  /* Sus mayúsculas son más bajas que las de otras letras: se agranda para que llene igual. */
+  size-adjust: 118%;
+}
+
+@font-face {
+  font-family: 'Leckerli One';
+  src: url('/fonts/leckerli-one.woff2') format('woff2');
+  font-display: swap;
+}
+
 @theme {
   --color-ink: #0a0a0c;
   --color-ink-2: #101014;
@@ -15,11 +30,16 @@
   /* Gris cálido, del lado del papel de las fotos, en vez del gris azulado de sistema. */
   --color-muted: #a59e92;
 
-  /* Cinzel (mayúsculas romanas, como las letras del logo) para títulos y nombres;
-     Montserrat para textos, botones y etiquetas. */
-  --font-display: 'Cinzel', 'Trajan Pro', 'Times New Roman', serif;
-  --font-sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  --font-ui: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  /* Bebas Neue (alta y compacta, a menudo solo en contorno) para títulos y nombres; Leckerli One
+     (manuscrita gruesa) para el acento dorado que cruza encima, como en el logo; Manrope para
+     textos, precios y botones. Las dos primeras no traen cirílico, árabe ni ideogramas: ahí entra
+     Manrope o la del sistema. */
+  --font-script: 'Leckerli One', 'Manrope', cursive;
+  --font-brand: 'Bebas Neue', 'Manrope', Impact, sans-serif;
+  --font-display: 'Bebas Neue', 'Manrope', Impact, sans-serif;
+  --font-serif: 'Bebas Neue', 'Manrope', Impact, sans-serif;
+  --font-sans: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
+  --font-ui: 'Manrope', 'Helvetica Neue', Arial, sans-serif;
 
   --shadow-glow: 0 0 24px rgba(212, 175, 55, 0.35);
 
@@ -49,6 +69,70 @@
   --color-gold-line: rgba(134, 102, 28, 0.3);
   --color-paper: #ebe4d6;
   --color-dust: #b08a35;
+}
+
+/* El carrusel es video oscuro en los dos temas: adentro siempre rigen los colores del tema oscuro. */
+:root[data-theme='light'] .on-dark {
+  --color-ink: #0a0a0c;
+  --color-ink-2: #101014;
+  --color-soft: #f3f0ea;
+  --color-muted: #a59e92;
+  --color-gold: #d4af37;
+  --color-gold-soft: #e2c77c;
+  --color-gold-line: rgba(212, 175, 55, 0.25);
+}
+
+/* Bebas solo tiene un grosor y va siempre en mayúsculas y derecha: sin negrita ni cursiva fingidas. */
+.font-serif,
+.font-display,
+.font-brand,
+:is(.font-serif, .font-display) em:not(.font-script) {
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  text-transform: uppercase;
+}
+
+.font-serif,
+.font-display {
+  letter-spacing: 0.01em;
+}
+
+/* El botón Catálogo conserva las letras separadas. */
+.catalog-cta-face.font-display {
+  letter-spacing: 0.3em;
+}
+
+/* La manuscrita: nunca en mayúsculas sostenidas ni con espacio entre letras, porque van unidas. */
+.font-script,
+.font-script em {
+  font-family: var(--font-script);
+  font-weight: 400;
+  font-style: normal;
+  font-synthesis: none;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Los botones reinician las mayúsculas: el nombre de la tarjeta es un botón dentro del título. */
+:is(.font-serif, .font-display) button {
+  text-transform: inherit;
+}
+
+/* Idiomas que Bebas no cubre: la letra de respaldo necesita el grosor que Bebas trae de fábrica. */
+:is(.font-serif, .font-display, .font-brand):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(ar)),
+:is(.font-serif, .font-display):is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(ar)) em {
+  font-weight: 800;
+}
+
+/* Esas letras son mucho más anchas que Bebas: los títulos grandes bajan de tamaño para caber. */
+.font-serif[class*='clamp']:is(:lang(ru), :lang(ja)) {
+  font-size: clamp(2.1rem, 4.4vw, 4.4rem);
+}
+
+/* La manuscrita tampoco cubre esos idiomas: usa el mismo respaldo grueso. */
+.font-script:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(ar)) {
+  font-weight: 800;
 }
 
 @layer base {

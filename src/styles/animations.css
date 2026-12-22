@@ -147,7 +147,7 @@
 /* La línea solo recorta por abajo (de donde suben las letras): a los lados y arriba no corta,
    así una palabra larga o un acento nunca quedan mochos. */
 .title-line {
-  clip-path: inset(-0.5em -100vw 0 -100vw);
+  clip-path: inset(-0.5em -100vw -0.22em -100vw);
 }
 
 .title-char {
@@ -180,26 +180,15 @@
   }
 }
 
-/* Aviso "Añadido a la bolsa": baja desde el carrito y se va por donde vino. */
-.added-toast {
-  animation: toast-in 380ms var(--ease-out) both;
+/* Barra de la bolsa (BagBar.jsx): sube desde el borde al entrar el primer perfume. */
+.bag-bar {
+  animation: bag-bar-in 420ms var(--ease-out) both;
 }
 
-.added-toast.is-leaving {
-  animation: toast-out 220ms var(--ease-in) both;
-}
-
-@keyframes toast-in {
+@keyframes bag-bar-in {
   from {
     opacity: 0;
-    transform: translateY(-10px) scale(0.97);
-  }
-}
-
-@keyframes toast-out {
-  to {
-    opacity: 0;
-    transform: translateY(-8px) scale(0.98);
+    transform: translateY(100%);
   }
 }
 
@@ -238,16 +227,42 @@
 }
 
 /* Encabezado: al bajar por la página aparece un filete dorado muy fino bajo la barra. */
+/* La sombra y el filete van en cada fila: en el celular la de secciones se desliza detrás de la de
+   arriba (is-tucked) y el hueco que deja no tapa ni bloquea la página. */
 .site-header {
+  pointer-events: none;
+}
+
+.site-header > * {
+  pointer-events: auto;
   border-bottom: 1px solid transparent;
   transition:
+    transform 320ms var(--ease-out),
+    visibility 320ms,
     border-color 400ms var(--ease-out),
     box-shadow 400ms var(--ease-out);
 }
 
-.site-header.is-scrolled {
+.site-header.is-scrolled > .site-header-nav {
   border-bottom-color: var(--color-gold-line);
   box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+.site-header.is-tucked > .site-header-nav {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+
+.site-header.is-scrolled.is-tucked > .site-header-top {
+  border-bottom-color: var(--color-gold-line);
+  box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+@media (min-width: 64rem) {
+  .site-header.is-scrolled > .site-header-top {
+    border-bottom-color: var(--color-gold-line);
+    box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.6);
+  }
 }
 
 /* El filete dorado bajo los títulos se abre de izquierda a derecha mientras llegan las letras. */
@@ -396,11 +411,29 @@
 /* Estela de perfume (PerfumeryArt.jsx): el humo sube y se desvanece en ciclos largos, muy por
    debajo del logo. */
 .vapor-wisp {
+  --vapor: 0.11;
   opacity: 0;
   animation-name: vapor-rise;
   animation-timing-function: ease-in-out;
   animation-iteration-count: infinite;
   will-change: transform, opacity;
+}
+
+/* Cada tema lleva su humo: hilos dorados sobre negro, velos tostados sobre blanco. */
+.vapor-light {
+  --vapor: 0.62;
+}
+
+:root:not([data-theme='light']) .vapor-light,
+:root[data-theme='light'] .vapor-dark {
+  display: none;
+}
+
+/* En el celular, solo los dos de los lados: los del medio quedarían detrás del logo. */
+@media (max-width: 639px) {
+  .vapor-inner {
+    display: none;
+  }
 }
 
 @keyframes vapor-rise {
@@ -409,10 +442,10 @@
     transform: translateY(6%);
   }
   35% {
-    opacity: 0.11;
+    opacity: var(--vapor);
   }
   70% {
-    opacity: 0.08;
+    opacity: calc(var(--vapor) * 0.73);
   }
   100% {
     opacity: 0;
@@ -423,6 +456,16 @@
 /* Fondo compartido (GoldDust.jsx): resplandor dorado en el centro y polvo que sube. */
 .gold-aura {
   background: radial-gradient(ellipse at 50% 45%, rgba(212, 175, 55, 0.2), transparent 60%);
+}
+
+:root[data-theme='light'] .gold-aura {
+  background: radial-gradient(ellipse at 50% 42%, #fffdf8, transparent 62%);
+}
+
+/* Sobre blanco el dorado claro de los grabados se perdía: va más oscuro y más visible. */
+:root[data-theme='light'] .botanical {
+  opacity: 0.42;
+  filter: brightness(0.7) sepia(0.55) saturate(1.7);
 }
 
 .gold-aura-in {
@@ -567,6 +610,10 @@
   transition: filter 0.4s ease;
 }
 
+:root[data-theme='light'] .catalog-cta-frame {
+  filter: drop-shadow(0 10px 18px rgba(70, 46, 14, 0.28));
+}
+
 .catalog-cta-face {
   --cut: 13px;
   background: #0d0c0a;
@@ -628,7 +675,7 @@
   /* El humo se queda quieto y tenue; los grabados, a la vista desde el principio. */
   .vapor-wisp {
     animation: none !important;
-    opacity: 0.06;
+    opacity: calc(var(--vapor) * 0.55);
   }
 
   .botanical {
@@ -718,5 +765,879 @@
   .soon-shine,
   .soon-glow {
     animation: none !important;
+  }
+}
+
+/* ── Renovación: portada de la casa ─────────────────────────────────────────────────────────── */
+
+/* ESSENCS de lado a lado: dorado de metal, más claro arriba como si le diera la luz.
+   El tamaño se ajusta para que las siete letras llenen el ancho sin salirse. */
+.house-word-text {
+  font-size: clamp(4.25rem, 17.2vw, 21rem);
+  letter-spacing: 0.02em;
+  margin-inline-end: -0.02em;
+  background: linear-gradient(180deg, #fff3c4 0%, #e9cd7d 32%, #c79a3a 62%, #8c6211 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35));
+  animation: house-word-in 1.2s var(--ease-out) both;
+}
+
+:root[data-theme='light'] .house-word-text {
+  background: linear-gradient(180deg, #b48a2c 0%, #8c6211 55%, #5e420c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: none;
+}
+
+@keyframes house-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.12em);
+    letter-spacing: 0.08em;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    letter-spacing: 0.02em;
+  }
+}
+
+/* Título en oro 3D (render de Blender): entra desenfocado, como en foco de cámara, y cada tanto
+   lo cruza un destello. El destello usa la misma imagen como máscara, así solo brilla el oro. */
+.house-word-img {
+  animation: house-word-focus 1.6s var(--ease-out) both;
+}
+
+.house-word-img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 42%, rgba(255, 246, 214, 0.9) 50%, transparent 58%) no-repeat;
+  background-size: 260% 100%;
+  background-position: 160% 0;
+  -webkit-mask: url('/assets/nicho/essencs-oro.webp') center / 100% 100% no-repeat;
+  mask: url('/assets/nicho/essencs-oro.webp') center / 100% 100% no-repeat;
+  mix-blend-mode: plus-lighter;
+  animation: house-word-shine 7s var(--ease-out) 1.5s infinite;
+}
+
+@keyframes house-word-focus {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
+    filter: blur(14px);
+  }
+}
+
+@keyframes house-word-shine {
+  0% {
+    background-position: 160% 0;
+  }
+  32%,
+  100% {
+    background-position: -60% 0;
+  }
+}
+
+/* Los frascos suben a su sitio un poco después de la palabra. */
+.house-bottle-in {
+  animation: house-bottle-in 1s var(--ease-out) both;
+  animation-delay: calc(350ms + var(--d, 0ms));
+}
+
+@keyframes house-bottle-in {
+  from {
+    opacity: 0;
+    transform: translateY(48px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Flotan despacio, cada uno a destiempo; la sombra del piso se aclara y se separa un
+   poco cuando suben. Se elevan apenas: la sombra nace en la base y no debe despegarse. */
+.house-float {
+  animation: house-float 6.5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+.house-shadow {
+  animation: house-shadow 6.5s ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+@keyframes house-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.house-mirror,
+:root[data-theme='light'] .house-cast {
+  display: block;
+}
+
+.house-cast,
+:root[data-theme='light'] .house-mirror {
+  display: none;
+}
+
+@keyframes house-shadow {
+  0%,
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 0.72;
+  }
+}
+
+/* ── Renovación: carrusel de destacados ─────────────────────────────────────────────────────── */
+
+.reel-in {
+  animation: reel-in 700ms var(--ease-out) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes reel-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* La barra del perfume activo se llena en lo que dura la diapositiva. */
+.reel-progress {
+  width: 100%;
+  transform-origin: left;
+  animation: reel-progress var(--step, 7000ms) linear both;
+}
+
+[dir='rtl'] .reel-progress {
+  transform-origin: right;
+}
+
+@keyframes reel-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .house-word-text,
+  .house-word-img,
+  .house-word-img::after,
+  .house-bottle-in,
+  .house-float,
+  .house-shadow,
+  .reel-in {
+    animation: none !important;
+  }
+}
+
+/* Carrusel cinematográfico: el video activo se acerca despacio durante toda la diapositiva
+   (Ken Burns) y el nombre se descubre de abajo hacia arriba, como una cortina. */
+.reel-zoom {
+  animation: reel-zoom var(--step, 7000ms) linear both;
+}
+
+@keyframes reel-zoom {
+  from {
+    transform: scale(1.12);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+.reel-curtain {
+  animation: reel-curtain 1.1s var(--ease-out) 60ms both;
+}
+
+@keyframes reel-curtain {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(0.35em);
+    opacity: 0.4;
+  }
+  to {
+    clip-path: inset(0 0 -20% 0);
+    transform: none;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-zoom,
+  .reel-curtain {
+    animation: none;
+  }
+}
+
+/* ── Renovación: hornacinas del catálogo ────────────────────────────────────────────────────── */
+
+/* El marco es un render de Blender (mármol negro con vetas de oro, línea de luz, pared estriada en
+   bronce y piso negro pulido). Las medidas en % salen de la cámara de Blender: el hueco va de 11.9%
+   a 88.1% de ancho, la clave del arco está a 8% desde arriba y el piso llega hasta 86%. */
+.niche {
+  aspect-ratio: 760 / 990;
+  isolation: isolate;
+  background: url('/assets/nicho/nicho.webp') center / 100% 100% no-repeat;
+}
+
+/* Nada de `filter` en reposo: con 22 tarjetas Safari bajaba a 5 cuadros por segundo. En claro, la
+   sombra del marco es un degradado en el piso. */
+:root[data-theme='light'] .niche::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: auto -6% -5% -6%;
+  height: 13%;
+  background: radial-gradient(closest-side, rgba(70, 46, 14, 0.42), transparent);
+}
+
+.niche-opening {
+  position: absolute;
+  inset: 8.4% 12.6% 14.2% 12.6%;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.niche-opening video {
+  border-radius: inherit;
+}
+
+/* Haz de luz que baja desde la clave: se aviva y respira con el mouse. */
+.niche-beam {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 44% at 50% 0%, rgba(255, 214, 150, 0.3), transparent 70%),
+    conic-gradient(from 180deg at 50% -6%, transparent 158deg, rgba(255, 200, 130, 0.16) 172deg, rgba(255, 220, 160, 0.24) 180deg, rgba(255, 200, 130, 0.16) 188deg, transparent 202deg);
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.9s var(--ease-out);
+}
+
+.group:hover .niche-beam {
+  opacity: 0.7;
+  animation: niche-breathe 3.6s ease-in-out 0.9s infinite alternate;
+}
+
+@keyframes niche-breathe {
+  to {
+    opacity: 0.45;
+  }
+}
+
+/* Polvo dorado en el haz, solo con el mouse encima. */
+.niche-mote {
+  position: absolute;
+  left: var(--x);
+  bottom: 18%;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: #ffe2a8;
+  box-shadow: 0 0 6px 1px rgba(255, 210, 140, 0.8);
+  opacity: 0;
+  transition: opacity 0.8s var(--ease-out);
+}
+
+.group:hover .niche-mote {
+  opacity: 1;
+  animation: niche-mote var(--t) linear var(--d) infinite;
+}
+
+@keyframes niche-mote {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(10px, -120px);
+  }
+  85% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-6px, -240px);
+    opacity: 0;
+  }
+}
+
+/* Telón oscuro: la hornacina empieza apagada y la luz se enciende (con un parpadeo, como un
+   foco) cuando la tarjeta entra en pantalla. */
+.niche-dark {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 5, 3, 0.9);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.niche-item {
+  z-index: 1;
+  transform-origin: 50% 93%;
+  transition:
+    transform 1.1s var(--ease-out),
+    opacity 500ms var(--ease-out);
+}
+
+/* Mientras corre el video, el perfume se retira: si no, se veía el frasco dos veces. */
+.niche:has(video[data-playing]) .niche-item {
+  opacity: 0;
+}
+
+/* El perfume se acerca sin despegarse del piso: la sombra y el reflejo van en la misma imagen.
+   `transform` se suma al `translate` de Tailwind. */
+.group:hover img.niche-item {
+  transform: scale(1.045);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal][data-in] .niche-dark {
+    animation: niche-light-on 1.7s var(--ease-out) backwards;
+    animation-delay: calc(var(--d, 0ms) + 200ms);
+  }
+
+  [data-reveal][data-in] .niche-item {
+    animation: niche-rise 1.3s var(--ease-out) backwards;
+    animation-delay: calc(var(--d, 0ms) + 550ms);
+  }
+}
+
+@keyframes niche-light-on {
+  0% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.45;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes niche-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .niche-mote,
+  .group:hover .niche-beam {
+    animation: none;
+  }
+}
+
+/* ── Renovación: tipografía ─────────────────────────────────────────────────────────────────── */
+
+/* Título de dos líneas como el logo: la primera en contorno dorado y la segunda, manuscrita,
+   cruzada encima y un poco subida. */
+.title-duo .title-line:nth-of-type(2) {
+  color: transparent;
+  -webkit-text-stroke: clamp(1.5px, 0.02em, 3px) var(--color-gold-soft);
+  font-size: clamp(1.4em, 2vw + 1.1em, 1.6em);
+  line-height: 0.95;
+}
+
+.title-duo .title-line ~ .title-line {
+  position: relative;
+  width: fit-content;
+  margin-top: -0.6em;
+  padding-inline-start: 0.7em;
+  color: var(--color-gold-light);
+  font-family: var(--font-script);
+  font-size: 1.14em;
+  line-height: 1.15;
+  text-transform: none;
+  letter-spacing: 0;
+  clip-path: none;
+  rotate: -5deg;
+  transform-origin: 0 100%;
+}
+
+/* Frases largas (el cierre): la primera línea va llena y la manuscrita apenas la toca, para que
+   se lean las dos. */
+.title-full .title-line:nth-of-type(2) {
+  color: var(--color-soft);
+  -webkit-text-stroke: 0;
+}
+
+.title-full .title-line ~ .title-line {
+  margin-top: -0.2em;
+  padding-inline-start: 0.35em;
+  color: var(--color-gold-soft);
+  rotate: -3deg;
+}
+
+/* Sin Bebas ni la manuscrita (ruso, chino, japonés, coreano y árabe) las dos líneas van llenas,
+   derechas y una debajo de la otra. */
+.title-duo:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(ar)) .title-line {
+  margin-top: 0;
+  color: var(--color-soft);
+  -webkit-text-stroke: 0;
+  font-size: 1em;
+  line-height: 1;
+  rotate: none;
+}
+
+.title-duo:is(:lang(ru), :lang(zh), :lang(ja), :lang(ko), :lang(ar)) .title-line ~ .title-line {
+  color: var(--color-gold-soft);
+}
+
+/* ── Renovación: formatos (decant 5 ml, 10 ml y frasco), contados con el scroll ─────────────── */
+
+/* --p: avance de toda la sección (0 a 1). --s0, --s1, --s2: cuánto se ha abierto cada círculo.
+   Los pone FormatSteps.jsx al hacer scroll. */
+.fmt {
+  --p: 0;
+  --s0: 0;
+  --s1: 0;
+  --s2: 0;
+  --orb: min(90vw, 50svh);
+}
+
+@media (min-width: 768px) {
+  .fmt {
+    --orb: min(46vw, 82svh, 43rem);
+  }
+}
+
+.fmt-orb {
+  width: var(--orb);
+  aspect-ratio: 1;
+}
+
+/* Sombra del disco sobre la página: una pegada al canto y otra amplia, hacia abajo. */
+.fmt-orb::before {
+  content: '';
+  position: absolute;
+  inset: 1.5%;
+  border-radius: 50%;
+  box-shadow: 0 10px 18px -8px rgba(0, 0, 0, 0.6), 0 60px 80px -36px rgba(0, 0, 0, 0.85);
+}
+
+:root[data-theme='light'] .fmt-orb::before {
+  box-shadow: 0 10px 18px -8px rgba(48, 32, 14, 0.5), 0 56px 70px -34px rgba(72, 48, 22, 0.55);
+}
+
+.fmt-circle {
+  background: #120c08;
+}
+
+/* Cada pieza se abre en círculo desde el centro, encima de la anterior; al abrirse se aleja del
+   zoom y pierde el destello. Termina a escala 1 para que la
+   repisa calce con el aro. */
+.fmt-layer {
+  clip-path: circle(calc(var(--s) * 50%) at 50% 50%);
+}
+
+.fmt-layer:first-child {
+  clip-path: circle(calc(8% + var(--s) * 42%) at 50% 50%);
+}
+
+.fmt-img {
+  transform: scale(calc(1.35 - var(--s) * 0.35));
+  will-change: transform;
+}
+
+/* El destello al abrirse: un velo dorado que se apaga. */
+.fmt-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #ffdca0;
+  opacity: calc((1 - var(--s)) * 0.4);
+}
+
+/* Un brillo que gira lentamente dentro del círculo, como luz sobre vidrio. */
+.fmt-glint {
+  background: conic-gradient(from calc(var(--p) * 360deg), transparent 0deg, rgba(255, 220, 160, 0.14) 40deg, transparent 90deg, transparent 360deg);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.fmt-ring circle {
+  fill: none;
+  transform: rotate(-90deg);
+  transform-origin: center;
+}
+
+.fmt-ring-halo,
+.fmt-ring-fill {
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--p));
+}
+
+.fmt-ring-halo {
+  stroke: rgba(255, 196, 110, 0.22);
+  stroke-width: 2;
+}
+
+.fmt-ring-fill {
+  stroke: #ffe2a6;
+  stroke-width: 0.42;
+}
+
+/* Medallones de los tres pasos (arriba, a un tercio y a dos tercios de la vuelta): negros con filo
+   de oro mientras esperan, de oro macizo al llegar la luz. */
+.fmt-tick {
+  --tick: calc(var(--orb) * 0.084);
+  position: absolute;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: var(--tick);
+  height: var(--tick);
+  margin: calc(var(--tick) / -2) 0 0 calc(var(--tick) / -2);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: calc(var(--tick) * 0.5);
+  line-height: 1;
+  color: #d9b566;
+  background: radial-gradient(circle at 35% 28%, #38302a, #0d0b0a 70%);
+  box-shadow: inset 0 0 0 1px #a97c35, 0 2px 5px rgba(0, 0, 0, 0.6);
+  transition:
+    color 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.fmt-tick::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #fff0c4, #e0b45c 42%, #96671f 100%);
+  box-shadow: inset 0 0 0 1px #ffe9b4, 0 0 14px rgba(255, 200, 110, 0.6);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.fmt-tick.is-on {
+  color: #1d1408;
+  transform: scale(1.1);
+}
+
+.fmt-tick.is-on::before {
+  opacity: 1;
+}
+
+/* Posiciones sobre el centro del aro (radio 43,4 % del disco, en sentido horario). */
+.fmt-tick-0 {
+  left: 50%;
+  top: 6.6%;
+}
+.fmt-tick-1 {
+  left: 87.6%;
+  top: 71.7%;
+}
+.fmt-tick-2 {
+  left: 12.4%;
+  top: 71.7%;
+}
+
+/* Número gigante de fondo, solo el contorno, que cambia con cada paso. */
+.fmt-ghost {
+  inset-inline-end: -2vw;
+  bottom: -6svh;
+  font-size: clamp(14rem, 38vw, 34rem);
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(226, 199, 124, 0.13);
+  animation: fmt-ghost 1.1s var(--ease-out) both;
+}
+
+@keyframes fmt-ghost {
+  from {
+    opacity: 0;
+    transform: translateY(8%) scale(0.96);
+  }
+}
+
+/* Los pasos: el activo crece y su nombre sube desde abajo, como los títulos de LAUDESING; los
+   demás quedan en una línea tenue. La barra dorada a la izquierda avanza con el scroll. */
+.fmt-track {
+  position: absolute;
+  inset-block: 0.4rem;
+  inset-inline-start: 0;
+  width: 1px;
+  background: linear-gradient(rgba(226, 199, 124, 0.18), rgba(226, 199, 124, 0.18));
+}
+
+.fmt-track::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-gold-soft);
+  transform-origin: top;
+  transform: scaleY(var(--p));
+  box-shadow: 0 0 8px rgba(255, 210, 140, 0.6);
+}
+
+.fmt-item {
+  position: relative;
+  padding-inline-start: 1.5rem;
+  padding-block: 0.55rem;
+  opacity: 0.38;
+  transition: opacity 0.6s var(--ease-out);
+}
+
+.fmt-item.is-active {
+  opacity: 1;
+}
+
+.fmt-name {
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  overflow: hidden;
+  transition: font-size 0.7s var(--ease-out);
+}
+
+.fmt-item.is-active .fmt-name {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+}
+
+.fmt-line-in {
+  display: inline-block;
+}
+
+.fmt-item.is-active .fmt-line-in {
+  animation: fmt-line-in 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes fmt-line-in {
+  from {
+    transform: translateY(105%);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+.fmt-detail {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.7s var(--ease-out),
+    opacity 0.5s var(--ease-out);
+}
+
+.fmt-detail > * {
+  overflow: hidden;
+}
+
+.fmt-item.is-active .fmt-detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition-delay: 0.15s;
+}
+
+/* Celular: menos aire para que el círculo y el paso activo quepan en una pantalla. */
+@media (max-width: 767px) {
+  .fmt-item:not(.is-active) {
+    display: none;
+  }
+  .fmt-track {
+    display: none;
+  }
+  .fmt-item {
+    padding-inline-start: 0;
+  }
+}
+
+/* Portátiles de pantalla baja: todo se corre bajo el menú y se aprieta para que quepa. */
+@media (min-width: 768px) and (max-height: 740px) {
+  .fmt {
+    --orb: min(44vw, 76svh);
+  }
+  .fmt-stage {
+    padding-top: 1.5rem;
+  }
+  .fmt-stage ol {
+    margin-top: 1rem;
+  }
+  .fmt-item {
+    padding-block: 0.2rem;
+  }
+  .fmt-item.is-active .fmt-name {
+    font-size: clamp(1.75rem, 3vw, 2.5rem);
+  }
+}
+
+/* Sin movimiento: nada fijo ni con scroll; las tres piezas a la vista, una debajo de otra. */
+.fmt-static {
+  --s0: 1;
+  --s1: 1;
+  --s2: 1;
+  --p: 1;
+}
+
+.fmt-static .fmt-item {
+  opacity: 1;
+}
+
+.fmt-static .fmt-detail {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.fmt-static .fmt-item:not(.is-active) {
+  display: block;
+}
+
+/* ── Renovación: firma del pie ─────────────────────────────────────────── */
+/* Sombra del oro: una imagen ya difuminada. Con `filter: drop-shadow` Safari la recalculaba en cada
+   cuadro y la portada bajaba a 5 cuadros por segundo. */
+.gold-shadow {
+  position: relative;
+  isolation: isolate;
+}
+
+.gold-shadow::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -28.3% -7.8%;
+  background: url('/assets/nicho/essencs-sombra.webp') center / 100% 100% no-repeat;
+  opacity: 0.7;
+  transform: translateY(5%);
+}
+
+:root[data-theme='light'] .gold-shadow::before {
+  opacity: 0.28;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .house-sign img {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .house-sign[data-in] img {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 1.5s var(--ease-out);
+  }
+}
+
+/* Sello "Próximamente" (SoonCard.jsx): la palabra en manuscrita dorada, un poco inclinada, sobre un
+   filete con un rombo en el centro. Al aparecer la tarjeta el filete se abre desde el rombo y un
+   brillo cruza la palabra una vez; vuelve a cruzar al pasar el mouse. */
+.soon-mark {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+}
+
+.soon-mark-word {
+  display: block;
+  padding: 0.1em 0.2em 0.22em;
+  font-size: clamp(1.5rem, 2.1vw, 1.95rem);
+  line-height: 1.15;
+  rotate: -4deg;
+  color: var(--color-gold-soft);
+  background: linear-gradient(
+      110deg,
+      var(--color-gold-soft) 42%,
+      color-mix(in srgb, var(--color-gold-soft) 25%, #fff) 50%,
+      var(--color-gold-soft) 58%
+    )
+    100% 0 / 320% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.soon-mark-rule {
+  position: relative;
+  width: min(9.5rem, 82%);
+  height: 9px;
+  margin-top: 0.15rem;
+  color: var(--color-gold-soft);
+}
+
+.soon-mark-rule::before {
+  content: '';
+  position: absolute;
+  inset: 4px 0;
+  background: linear-gradient(90deg, transparent, currentColor 40%, transparent 46% 54%, currentColor 60%, transparent);
+}
+
+.soon-mark-rule::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: calc(50% - 3.5px);
+  width: 7px;
+  height: 7px;
+  rotate: 45deg;
+  background: currentColor;
+}
+
+[data-in] .soon-mark-word {
+  animation: soon-pass 1.6s var(--ease-out) 0.7s backwards;
+}
+
+[data-in] .soon-mark-rule::before {
+  animation: soon-open 0.9s var(--ease-out) 0.35s backwards;
+}
+
+@media (hover: hover) {
+  .group:hover .soon-mark-word {
+    animation: soon-pass-hover 1.4s var(--ease-out);
+  }
+}
+
+@keyframes soon-pass {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes soon-pass-hover {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+@keyframes soon-open {
+  from {
+    transform: scaleX(0);
   }
 }

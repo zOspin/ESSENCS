@@ -15,10 +15,10 @@ export default function Logo() {
         className="logo-mark h-10 w-10 shrink-0 transition-[filter] duration-300 group-hover:brightness-125 sm:h-11 sm:w-11"
       />
       <span className="hidden leading-none min-[440px]:block">
-        <span className="block font-display text-lg font-medium tracking-[0.25em] text-gold-soft sm:text-xl sm:tracking-[0.3em]">
+        <span className="block font-brand text-lg font-medium tracking-[0.25em] text-gold-soft sm:text-xl sm:tracking-[0.3em]">
           {BRAND.name}
         </span>
-        <span className="mt-1 hidden text-[13px] text-muted sm:block">{t('tagline')}</span>
+        <span className="mt-1 hidden font-brand text-[11px] tracking-[0.34em] text-soft sm:block">{t('tagline')}</span>
       </span>
     </a>
   );

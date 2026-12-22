@@ -17,8 +17,18 @@ const NAV = ['#coleccion', '#promociones', '#nosotros'];
 export default function Header({ cartCount, onOpenCart, current }) {
   const [bump, setBump] = useState(false);
   const [scrolled, setScrolled] = useState(() => window.scrollY > 8);
+  // En el celular, la línea de secciones se guarda al bajar y vuelve al subir: más pantalla para
+  // los perfumes. El encabezado conserva su alto, así la página no salta.
+  const [tucked, setTucked] = useState(false);
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
+    let last = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 8);
+      if (y < 140) setTucked(false);
+      else if (Math.abs(y - last) > 6) setTucked(y > last);
+      last = y;
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -34,8 +44,9 @@ export default function Header({ cartCount, onOpenCart, current }) {
   }, [cartCount]);
 
   return (
-    <header className={`site-header sticky top-0 z-40 bg-ink ${scrolled ? 'is-scrolled' : ''}`}>
-      <div className="mx-auto grid h-20 max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
+    <header className={`site-header sticky top-0 z-40 ${scrolled ? 'is-scrolled' : ''} ${tucked ? 'is-tucked' : ''}`}>
+      <div className="site-header-top relative z-10 bg-ink">
+      <div className="mx-auto grid h-16 max-w-7xl lg:h-20 grid-cols-[1fr_auto] items-center gap-3 px-4 sm:px-8 lg:grid-cols-[1fr_auto_1fr]">
         <Logo />
 
         <SectionNav current={current} className="hidden lg:flex" />
@@ -56,7 +67,7 @@ export default function Header({ cartCount, onOpenCart, current }) {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={t('header.whatsapp')}
-            className="p-1.5 text-gold-soft transition-[color,scale] duration-300 hover:text-gold-light active:scale-[0.92] active:duration-100 sm:p-2"
+            className="rounded-full p-1.5 text-gold-soft transition-[color,scale] duration-300 hover:text-gold-light active:scale-[0.92] active:duration-100 sm:p-2"
           >
             <WhatsAppIcon className="h-6 w-6 sm:h-7 sm:w-7" />
           </a>
@@ -65,7 +76,7 @@ export default function Header({ cartCount, onOpenCart, current }) {
             type="button"
             onClick={onOpenCart}
             aria-label={t('header.cart', cartCount)}
-            className="relative cursor-pointer p-1.5 text-gold-soft transition-[color,scale] duration-300 hover:text-gold-light active:scale-[0.92] active:duration-100 sm:p-2"
+            className="relative cursor-pointer rounded-full p-1.5 text-gold-soft transition-[color,scale] duration-300 hover:text-gold-light active:scale-[0.92] active:duration-100 sm:p-2"
           >
             <CartIcon />
             {cartCount > 0 && (
@@ -80,7 +91,8 @@ export default function Header({ cartCount, onOpenCart, current }) {
           <LanguageMenu />
         </div>
       </div>
-      <SectionNav current={current} className="flex justify-center pb-3 lg:hidden" />
+      </div>
+      <SectionNav current={current} className="site-header-nav flex justify-center bg-ink pb-3 pt-1 lg:hidden" />
     </header>
   );
 }
@@ -98,7 +110,7 @@ function SectionNav({ current, className = '' }) {
             key={hash}
             href={hash}
             aria-current={active ? 'page' : undefined}
-            className={`nav-link link-underline font-display text-[13px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 sm:text-[15px] sm:tracking-[0.14em] ${
+            className={`nav-link link-underline font-brand text-[15px] font-medium uppercase tracking-[0.1em] transition-colors duration-300 sm:text-[15px] sm:tracking-[0.14em] ${
               active ? 'is-active text-gold-soft' : 'text-soft hover:text-gold-soft'
             }`}
           >
