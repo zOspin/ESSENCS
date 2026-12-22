@@ -1,6 +1,8 @@
 # ESSENCS Perfumería
 
-> Tienda en línea de perfumería con estética *dark luxury*: catálogo filtrable, bolsa de compras y pedidos que llegan directo por WhatsApp.
+> Catálogo en línea de una perfumería: cada perfume en su vitrina de mármol y oro, una bolsa para guardar los que gustan y un asesor que atiende el pedido por WhatsApp.
+
+**Web publicada:** [essencs.vercel.app](https://essencs.vercel.app)
 
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![Vite](https://img.shields.io/badge/Vite-7-646CFF?logo=vite&logoColor=white)
@@ -9,30 +11,29 @@
 
 ## ¿Qué hace?
 
-ESSENCS es un e-commerce para una perfumería que vende por WhatsApp. En lugar de una pasarela de pago, el cliente arma su pedido en la web y lo envía con un clic como un mensaje ya redactado.
+ESSENCS no cobra en línea. El cliente mira el catálogo, agrega a la bolsa lo que le gusta y la envía con un clic: a WhatsApp llega un mensaje ya redactado y un asesor lo ayuda a elegir. Está pensada primero para el celular.
 
-- **Catálogo de 23 perfumes** con foto, video al pasar el mouse, familia olfativa y pirámide de notas (salida, corazón y fondo).
-- **Filtros**: por género (dama / caballero; los unisex salen en ambos) y por nota olfativa. Los perfumes destacados aparecen primero.
-- **Tres presentaciones** por perfume (5, 10 y 100 ml), con precio calculado por tamaño o definido a mano.
-- **Promociones**: sección propia con los perfumes que tienen precio de oferta.
-- **Bolsa de compras** que se guarda en el navegador (`localStorage`) y genera el pedido para WhatsApp con tamaños, cantidades y total en pesos colombianos.
-- **11 idiomas**, incluido árabe con escritura de derecha a izquierda, y **tema claro / oscuro**.
-- **Panel de administración local** (`/#admin`) para agregar, editar, destacar o eliminar perfumes y subir sus fotos. Solo existe en desarrollo: la web publicada no lo incluye.
+- **Catálogo de 58 perfumes**: 22 a la venta y 36 anunciados como "Próximamente", con familia olfativa, notas y video en los que lo tienen.
+- **Tres presentaciones**: decant de 5 ml, decant de 10 ml y frasco de 100 ml, cada una con su precio.
+- **Buscador y filtros** por género (los unisex salen en dama y en caballero) y por nota olfativa.
+- **Asesoría por WhatsApp**: desde la bolsa, con tamaños, cantidades y total, o preguntando por un perfume desde su ficha.
+- **Bolsa guardada** en el navegador (`localStorage`), siempre a la mano en una barra inferior.
+- **11 idiomas**, incluido árabe de derecha a izquierda, y **tema claro u oscuro** (abre en claro).
+- **Panel de administración local** (`/#admin`) para agregar, editar, destacar, marcar como "Próximamente" o eliminar perfumes. Solo funciona en desarrollo: la web publicada no lo incluye.
 
 ## Capturas
 
-<!-- Reemplaza estas rutas por tus capturas reales -->
-| Inicio | Colección |
+| Inicio | Portada de la colección |
 |---|---|
-| ![Inicio](docs/capturas/inicio.png) | ![Colección](docs/capturas/coleccion.png) |
+| ![Inicio](docs/capturas/inicio.jpg) | ![Portada de la colección](docs/capturas/coleccion.jpg) |
 
-| Ficha del perfume | Bolsa y pedido por WhatsApp |
+| Vitrinas del catálogo | Decant o frasco |
 |---|---|
-| ![Ficha](docs/capturas/ficha.png) | ![Bolsa](docs/capturas/bolsa.png) |
+| ![Vitrinas](docs/capturas/vitrinas.jpg) | ![Decants](docs/capturas/decants.jpg) |
 
-| Panel de administración | Vista móvil |
+| Ficha del perfume | En el celular |
 |---|---|
-| ![Admin](docs/capturas/admin.png) | ![Móvil](docs/capturas/movil.png) |
+| ![Ficha](docs/capturas/ficha.jpg) | ![Celular](docs/capturas/movil.jpg) |
 
 ## Tecnologías
 
@@ -40,6 +41,7 @@ ESSENCS es un e-commerce para una perfumería que vende por WhatsApp. En lugar d
 |---|---|
 | Interfaz | React 19, Tailwind CSS 4 (tokens con `@theme`) |
 | Build y servidor local | Vite 7 + plugin propio con una API de administración |
+| Imágenes 3D | Blender: logotipo, vitrinas y frascos, ya renderizados en WebP |
 | Datos | Catálogo en JSON (`public/catalog.json`) |
 | Internacionalización | Sistema i18n propio, 11 idiomas con soporte RTL |
 | Pruebas | Playwright (pruebas end-to-end) |
@@ -49,7 +51,7 @@ ESSENCS es un e-commerce para una perfumería que vende por WhatsApp. En lugar d
 El código separa la interfaz de la lógica de negocio:
 
 - **`services/`** concentra las reglas: filtrar y ordenar el catálogo, calcular totales, armar el mensaje de WhatsApp y guardar cambios desde el panel.
-- **`components/`** solo presenta: `common/` (botones, chips, precio), `catalog/`, `modals/`, `layout/` y `admin/`.
+- **`components/`** solo presenta: `common/` (botones, chips, precio), `vitrina/`, `catalog/`, `modals/`, `layout/` y `admin/`.
 - **`config/`** reúne la marca, los tamaños, las familias olfativas y los tokens de diseño en un solo lugar.
 
 ## Cómo correrlo
@@ -68,6 +70,7 @@ Otros comandos:
 ```bash
 npm run build      # build de producción en dist/
 npm run preview    # sirve dist/ en local
+npm run preview -- --host   # igual, y se puede abrir desde un celular en la misma red
 npm test           # pruebas end-to-end con Playwright
 npm run test:ui    # pruebas en modo interactivo
 ```
@@ -77,7 +80,9 @@ npm run test:ui    # pruebas en modo interactivo
 1. Ejecuta `npm run dev` y abre `http://localhost:5173/#admin`.
 2. Agrega, edita, destaca o elimina perfumes.
 3. Los cambios se guardan en `public/catalog.json` y las fotos en `public/assets/products/`.
-4. Haz commit y push para publicarlos.
+4. Haz commit y push a `main`: Vercel publica la nueva versión.
+
+Un perfume nuevo funciona solo con su foto. Para que además luzca en su vitrina, agrega sus imágenes recortadas como explica la [guía de diseño](docs/DISENO.md).
 
 ## Estructura
 
@@ -85,21 +90,45 @@ npm run test:ui    # pruebas en modo interactivo
 ESSENCS/
 ├── public/
 │   ├── catalog.json          catálogo de perfumes
-│   └── assets/               fotos, videos y logotipos
+│   ├── fonts/                Bebas Neue y Leckerli One
+│   └── assets/
+│       ├── brand/            logotipos, grabados botánicos y humo del inicio
+│       ├── portada/          frascos de la portada, con su sombra y su reflejo
+│       ├── nicho/            la vitrina vacía de mármol y oro
+│       ├── vitrina/          cada perfume iluminado para su vitrina
+│       ├── recortes/         cada perfume sin fondo (bolsa y miniaturas)
+│       ├── formatos/         decants, frasco y aro de "Decant o frasco"
+│       ├── products/         fotos originales de los perfumes
+│       └── videos/           videos de los perfumes
 ├── src/
 │   ├── config/               marca, WhatsApp, tamaños, tokens de diseño
 │   ├── services/             productos, pedido por WhatsApp, administración
-│   ├── components/           common, catalog, modals, layout, admin
+│   ├── components/
+│   │   ├── vitrina/          portada, destacados y "Decant o frasco"
+│   │   ├── catalog/          tarjetas, filtros, promociones y cómo pedir
+│   │   ├── modals/           ficha, tamaños y bolsa
+│   │   ├── layout/           intro, encabezado, nosotros y pie
+│   │   ├── common/           botones, precio, logo, barra de la bolsa
+│   │   └── admin/            panel local
 │   ├── i18n/                 traducciones (11 idiomas)
 │   ├── utils/                formato de moneda, bolsa guardada, tema, animaciones
 │   └── styles/               Tailwind y animaciones
 ├── vite-plugins/adminApi.js  API local del panel (solo en desarrollo)
 ├── tests/                    pruebas Playwright
 ├── originales/               fotos originales del catálogo y logotipo en alta resolución
-└── docs/                     especificación (PERFUMERIA.md) y capturas
+└── docs/                     guía de diseño, especificación inicial y capturas
 ```
 
-La especificación completa (diseño, arquitectura y requisitos) está en [docs/PERFUMERIA.md](docs/PERFUMERIA.md).
+## Documentación
+
+- [Guía de diseño](docs/DISENO.md): colores, letras, imágenes y movimiento de la versión actual.
+- [Especificación inicial](docs/PERFUMERIA.md): el documento con el que arrancó el proyecto. Se conserva como referencia; el diseño ya cambió.
+
+## Créditos
+
+- Letras: [Bebas Neue](https://fonts.google.com/specimen/Bebas+Neue) y [Leckerli One](https://fonts.google.com/specimen/Leckerli+One), con licencia SIL Open Font License.
+- Grabados botánicos de dominio público, de Wikimedia Commons.
+- Las marcas y los nombres de los perfumes pertenecen a sus dueños.
 
 ## Autor
 

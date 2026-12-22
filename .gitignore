@@ -15,5 +15,9 @@ dist
 /capturas-volver/
 /marketing/
 
+# Fotos de trabajo y guía personal: se quedan en este computador
+/CATALOGO/
+/GUIA-ESSENCS-DESDE-CERO.md
+
 # Notas locales de Obsidian
 .obsidian/
