@@ -38,6 +38,7 @@ export default function HoverVideo({ src, poster, active }) {
       playsInline
       preload="auto"
       aria-hidden="true"
+      data-playing={playing || undefined}
       onPlaying={() => setPlaying(true)}
       className={`pointer-events-none absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ${
         playing ? 'opacity-100' : 'opacity-0'

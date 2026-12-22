@@ -5,13 +5,15 @@ import Button from '../common/Button.jsx';
 import ProductImage from './ProductImage.jsx';
 import Price from '../common/Price.jsx';
 import { triggerAura } from '../../utils/auraEffect.js';
-import { discountPercent } from '../../utils/formatters.js';
+import { discountPercent, formatPrice, sizePrice } from '../../utils/formatters.js';
 import { useI18n } from '../../i18n/I18n.jsx';
 
-// Tarjeta sin marco: la foto sobre su papel claro y, debajo, el nombre en dorado, el precio y la
-// descripción, sobre el fondo de la página. `feature` la convierte en una pieza ancha (foto grande a un
-// lado, texto completo al otro) que corta la cuadrícula; `flip` pone la foto a la derecha.
-export default function ProductCard({ product, onExplore, onAddToCart, feature = false, flip = false }) {
+// Tarjeta en hornacina: el marco es un render de Blender (/assets/nicho/nicho.webp: arco de mármol
+// negro con línea de luz, pared estriada en bronce y piso pulido) y el perfume (/assets/vitrina: la
+// foto sin fondo, con su luz, su sombra y su reflejo) se para sobre el piso. Debajo, centrados,
+// el nombre en dorado, el precio, la descripción y los botones. Al pasar el mouse (o en el centro de
+// la pantalla en el celular) el video del perfume aparece dentro del arco.
+export default function ProductCard({ product, onExplore, onAddToCart }) {
   const [hovered, setHovered] = useState(false);
   const centered = useCenteredOnTouch(product.hoverVideo);
   const i18n = useI18n();
@@ -24,6 +26,7 @@ export default function ProductCard({ product, onExplore, onAddToCart, feature =
   }
 
   const discount = discountPercent(product);
+  const decant = sizePrice(product, 5);
 
   return (
     <article
@@ -31,73 +34,72 @@ export default function ProductCard({ product, onExplore, onAddToCart, feature =
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       data-reveal
-      className={`group flex flex-col ${
-        feature ? 'sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-12 lg:items-center lg:gap-x-10' : ''
-      }`}
+      className="group flex flex-col items-center text-center"
     >
       <button
         type="button"
         onClick={handleExplore}
         aria-label={t('card.detailsOf', product.name)}
-        className={`relative cursor-pointer overflow-hidden rounded-2xl ${feature ? `lg:col-span-7 ${flip ? 'lg:order-2' : ''}` : ''}`}
+        className="niche relative block w-full cursor-pointer"
       >
-        <ProductImage
-          product={product}
-          className={feature ? 'h-80 sm:h-[26rem] lg:h-[34rem]' : 'h-80'}
-          imgClassName="p-6 transition-transform duration-[1200ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.02]"
-        />
-        {product.hoverVideo && (
-          <HoverVideo
-            src={product.hoverVideo}
-            poster={`/assets/videos/posters/${product.hoverVideo.split('/').pop().replace('.mp4', '.jpg')}`}
-            active={hovered || centered.active}
-          />
-        )}
+        {/* El hueco del arco: la luz, el polvo dorado y el video quedan recortados a su forma. */}
+        <span aria-hidden="true" className="niche-opening">
+          <span className="niche-beam" />
+          {MOTES.map((m, i) => (
+            <span key={i} className="niche-mote" style={m} />
+          ))}
+          {product.hoverVideo && (
+            <HoverVideo
+              src={product.hoverVideo}
+              poster={`/assets/videos/posters/${product.hoverVideo.split('/').pop().replace('.mp4', '.jpg')}`}
+              active={hovered || centered.active}
+            />
+          )}
+          <span className="niche-dark" />
+        </span>
+        <NicheImage product={product} />
         {discount > 0 ? (
-          <Badge className="absolute start-3 top-3">{t('card.offer', discount)}</Badge>
+          <Badge className="absolute start-1/2 top-[19%] -translate-x-1/2 rtl:translate-x-1/2">{t('card.offer', discount)}</Badge>
         ) : (
-          product.featured && <Badge className="absolute start-3 top-3">{t('card.featured')}</Badge>
+          product.featured && (
+            <Badge className="absolute start-1/2 top-[19%] -translate-x-1/2 rtl:translate-x-1/2">{t('card.featured')}</Badge>
+          )
         )}
       </button>
 
-      <div className={`flex flex-1 flex-col pt-5 ${feature ? 'lg:col-span-5 lg:pt-0' : ''}`}>
-        <h3
-          className={`font-display font-medium tracking-[0.01em] text-gold-soft ${
-            feature ? 'text-[1.4rem] leading-snug sm:text-4xl sm:leading-tight' : 'text-[1.4rem] leading-snug'
-          }`}
-        >
+      <div className="flex w-full flex-1 flex-col items-center px-1 pt-6">
+        <p className="text-[11px] uppercase tracking-[0.28em] text-muted">{product.brand}</p>
+        <h3 className="mt-2 font-display text-[1.35rem] font-medium leading-snug tracking-[0.01em] text-gold-soft">
           <button
             type="button"
             onClick={handleExplore}
-            className="cursor-pointer text-left transition-colors duration-300 hover:text-gold-light"
+            className="cursor-pointer transition-colors duration-300 hover:text-gold-light"
           >
             {product.name}
           </button>
         </h3>
         {/* El precio, un paso más pequeño que el nombre. */}
-        <Price product={product} className={`mt-1 ${feature ? 'text-lg sm:text-2xl' : 'text-lg'}`} />
-        {description &&
-          (feature ? (
-            // En celular la pieza ancha se ve como una tarjeta más: descripción corta con "Ver más".
-            // Desde tablet se abre en grande, con la descripción completa. Las notas, en la ficha.
-            <>
-              <p className="mt-5 hidden max-w-prose text-lg leading-relaxed text-soft sm:block">{description}</p>
-              <div className="sm:hidden">
-                <ExpandableText text={description} />
-              </div>
-            </>
-          ) : (
+        <Price product={product} className="mt-1 text-lg" />
+        {/* El decant: la forma más barata de probarlo. */}
+        {decant && (
+          <p className="mt-0.5 text-[13px] text-muted tabular-nums sm:text-[15px]">
+            {t('reel.from')} <bdi className="font-medium text-gold-soft">{formatPrice(decant.now)}</bdi> · <bdi>5 ml</bdi>
+          </p>
+        )}
+        {/* En el celular la descripción se lee en la ficha: aquí manda el botón. */}
+        {description && (
+          <div className="hidden sm:block">
             <ExpandableText text={description} />
-          ))}
-        {/* En tarjetas angostas "Ver detalles" baja a su propia línea en vez de partir el botón. */}
-        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 [&>button:first-child]:whitespace-nowrap">
-          <Button variant={feature ? 'gold' : 'solid'} onClick={() => onAddToCart(product)}>
+          </div>
+        )}
+        <div className="mt-4 flex w-full flex-wrap items-center justify-center gap-x-5 gap-y-1 sm:mt-5 sm:gap-y-3 [&>button:first-child]:whitespace-nowrap">
+          <Button className="max-sm:min-h-12 max-sm:w-full max-sm:px-2 max-sm:text-sm" onClick={() => onAddToCart(product)}>
             {t('card.add')}
           </Button>
           <button
             type="button"
             onClick={handleExplore}
-            className="link-underline cursor-pointer text-[15px] text-gold-soft"
+            className="link-underline cursor-pointer text-[15px] text-gold-soft max-sm:min-h-11"
           >
             {t('card.details')}
           </button>
@@ -107,16 +109,52 @@ export default function ProductCard({ product, onExplore, onAddToCart, feature =
   );
 }
 
+// El perfume parado en la repisa: la foto sin fondo (frasco con su caja). Si el recorte no
+// existe, usa la foto original sobre su papel.
+export function NicheImage({ product }) {
+  const [cutFailed, setCutFailed] = useState(false);
+  const alt = product.brand ? `${product.brand} ${product.name}` : product.name;
+  if (!product.image) return null;
+  if (cutFailed) {
+    return (
+      <span className="niche-item absolute inset-x-[20%] bottom-[18%] top-[26%] overflow-hidden rounded-lg">
+        <ProductImage product={product} className="h-full" imgClassName="p-3" />
+      </span>
+    );
+  }
+  return (
+    <img
+      src={`/assets/vitrina/${product.id}.webp`}
+      alt={alt}
+      loading="lazy"
+      onError={() => setCutFailed(true)}
+      width="760"
+      height="900"
+      className="niche-item absolute bottom-[13.5%] left-1/2 h-auto w-[75.5%] max-w-none -translate-x-1/2"
+    />
+  );
+}
+
 // En pantallas táctiles no hay mouse encima: el video se activa cuando la tarjeta pasa por la
 // franja central de la pantalla al hacer scroll.
-const TOUCH = window.matchMedia('(hover: none)').matches;
+const isTouch = () => window.matchMedia('(hover: none)').matches;
+
+// Motas de polvo dorado que flotan en el haz de luz: posición, tamaño, duración y retraso propios
+// para que no se muevan al compás.
+const MOTES = [
+  { '--x': '34%', '--s': '3px', '--t': '7s', '--d': '-1s' },
+  { '--x': '52%', '--s': '2px', '--t': '9s', '--d': '-4s' },
+  { '--x': '63%', '--s': '2.5px', '--t': '8s', '--d': '-6s' },
+  { '--x': '44%', '--s': '1.5px', '--t': '10s', '--d': '-2.5s' },
+  { '--x': '70%', '--s': '2px', '--t': '11s', '--d': '-8s' },
+];
 
 function useCenteredOnTouch(enabled) {
   const ref = useRef(null);
   const [active, setActive] = useState(false);
 
   useEffect(() => {
-    if (!TOUCH || !enabled || !ref.current) return;
+    if (!isTouch() || !enabled || !ref.current) return;
     const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting), {
       rootMargin: '-45% 0px -45% 0px',
     });

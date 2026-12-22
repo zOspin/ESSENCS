@@ -39,8 +39,8 @@ function ComingSoon() {
           <span className="h-px w-12 bg-gradient-to-l from-transparent to-gold sm:w-20" />
         </div>
         <h2 className="mt-8">
-          <span className="block font-display text-2xl tracking-[0.12em] text-soft sm:text-3xl">{t('promos.title')}</span>
-          <span className="soon-shine mt-2 block font-display text-[clamp(3rem,9vw,7rem)] font-medium leading-none tracking-[0.01em]">
+          <span className="block text-base font-normal uppercase tracking-[0.36em] text-soft sm:text-lg">{t('promos.title')}</span>
+          <span className="soon-shine mt-1 block px-[0.12em] pb-[0.14em] font-script text-[clamp(3.4rem,10vw,8.5rem)] font-medium italic leading-[1.15]">
             {t('promos.soon')}
           </span>
         </h2>
@@ -70,7 +70,7 @@ export default function Promotions({ products, onExplore, onAddToCart }) {
       <RevealTitle
         id="promociones-titulo"
         lines={[t('promos.title')]}
-        className="font-display text-[clamp(2.5rem,5vw,4.5rem)] font-medium leading-[1.05] tracking-[0.01em] text-gold-soft"
+        className="font-serif text-[clamp(3.2rem,6.4vw,6.5rem)] font-medium leading-[0.95] tracking-[-0.005em] text-soft"
       />
       <div aria-hidden="true" className="title-rule rule-grow mt-5 h-[2px] w-44 origin-left sm:w-64" />
       {products.length > 0 && (

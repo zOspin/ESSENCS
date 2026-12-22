@@ -11,9 +11,12 @@ import ProductGrid from './components/catalog/ProductGrid.jsx';
 import CartDrawer from './components/modals/CartDrawer.jsx';
 import ProductDetailModal from './components/modals/ProductDetailModal.jsx';
 import SizePicker from './components/modals/SizePicker.jsx';
-import AddedToast from './components/common/AddedToast.jsx';
+import BagBar from './components/common/BagBar.jsx';
 import Promotions from './components/catalog/Promotions.jsx';
 import About from './components/layout/About.jsx';
+import HouseHero from './components/vitrina/HouseHero.jsx';
+import FeaturedReel from './components/vitrina/FeaturedReel.jsx';
+import FormatSteps from './components/vitrina/FormatSteps.jsx';
 import {
   filterProducts,
   getCartCount,
@@ -40,21 +43,24 @@ const STORE_HASHES = ['#coleccion', '#promociones', '#nosotros'];
 // La intro se salta si el sistema pide menos movimiento.
 const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// Un perfume con "hidden": true sigue en el catálogo pero no sale en la tienda.
-const isForSale = (p) => !p.hidden;
+// Un perfume con "hidden": true sigue en el catálogo pero no sale en la tienda. Con "soon": true sale
+// en la colección como "Próximamente": se ve, pero no tiene precio, ficha ni compra.
+const isShown = (p) => !p.hidden;
+const isForSale = (p) => !p.hidden && !p.soon;
 
 export default function App() {
   const [products, setProducts] = useState([]);
   const [loadError, setLoadError] = useState('');
   const [gender, setGender] = useState(null);
   const [sortBy, setSortBy] = useState('featured');
+  const [query, setQuery] = useState('');
   const [cart, setCart] = useState([]);
   const [cartLoaded, setCartLoaded] = useState(false);
   const [selected, setSelected] = useState(null);
   const [cartOpen, setCartOpen] = useState(false);
   // Perfume al que se le está eligiendo el tamaño (la ventanita de 5, 10 o 100 ml).
   const [sizing, setSizing] = useState(null);
-  // Último perfume añadido: muestra el aviso dorado bajo el carrito.
+  // Último perfume añadido: la barra de abajo lo confirma un momento.
   const [added, setAdded] = useState(null);
   const clearAdded = useCallback(() => setAdded(null), []);
   const [hash, setHash] = useState(() => window.location.hash);
@@ -89,9 +95,10 @@ export default function App() {
     window.scrollTo({ top: 0 });
   }, [hash]);
 
-  // La tienda solo muestra los perfumes que no están ocultos ("hidden": true en el catálogo, p. ej.
-  // mientras falta su precio real). El panel de admin sigue viendo y guardando todos.
+  // `shop`: lo que ya se puede comprar (bolsa, promociones, destacados y notas). `shown`: además, los
+  // que están por llegar. El panel de admin sigue viendo y guardando todos.
   const shop = useMemo(() => products.filter(isForSale), [products]);
+  const shown = useMemo(() => products.filter(isShown), [products]);
 
   // Si el catálogo cambia (p. ej. un precio editado), la bolsa usa los datos nuevos
   // y suelta los perfumes que ya no existen o que se ocultaron.
@@ -113,15 +120,18 @@ export default function App() {
 
   const i18n = useI18n();
   const { t } = i18n;
+  // WhatsApp con la selección escrita: la barra de abajo y la bolsa llevan al mismo chat.
+  const advisorUrl = useMemo(() => getWhatsAppUrl(buildOrderMessage(cart, i18n)), [cart, i18n]);
   const checkout = useCallback(() => {
-    window.open(getWhatsAppUrl(buildOrderMessage(cart, i18n)), '_blank', 'noopener');
-  }, [cart, i18n]);
+    window.open(advisorUrl, '_blank', 'noopener');
+  }, [advisorUrl]);
 
   const visible = useMemo(() => {
     // "Ordenar por" también elige una nota de esencia: entonces filtra por ella y deja el orden destacado.
     const note = sortBy.startsWith(NOTE_PREFIX) ? sortBy.slice(NOTE_PREFIX.length) : null;
-    return sortProducts(filterProducts(shop, gender, note), note ? 'featured' : sortBy);
-  }, [shop, gender, sortBy]);
+    // De los que están por llegar no se muestran las notas: al filtrar por una, no salen.
+    return sortProducts(filterProducts(note ? shop : shown, gender, note, query), note ? 'featured' : sortBy);
+  }, [shop, shown, gender, sortBy, query]);
   const topNotes = useMemo(() => getTopNotes(shop), [shop]);
   const offers = useMemo(() => getOffers(shop), [shop]);
 
@@ -197,7 +207,7 @@ export default function App() {
     );
   }
 
-  const header = <Header cartCount={getCartCount(cart)} onOpenCart={() => setCartOpen(true)} current={hash} />;
+  const header = <Header cartCount={getCartCount(cart)} onOpenCart={() => { setAdded(null); setCartOpen(true); }} current={hash} />;
 
   const modals = (
     <>
@@ -214,27 +224,18 @@ export default function App() {
       {selected && (
         <ProductDetailModal product={selected} onClose={closeDetail} closing={detailClosing} onAddToCart={addToCart} />
       )}
-      {added && (
-        <AddedToast
-          added={added}
-          onGone={clearAdded}
-          onOpenCart={() => {
-            setAdded(null);
-            setCartOpen(true);
-          }}
-        />
-      )}
       {sizing && <SizePicker product={sizing} onClose={closeSizing} closing={sizingClosing} onAdd={addToCart} />}
       {introOpen && <IntroSplash onLeave={markHomeReady} onDone={closeIntro} />}
     </>
   );
 
   // Inicio: una sola pantalla limpia, sin la barra de arriba, con el logo grande sobre el mismo
-  // fondo de la intro (negro y polvo dorado) y el botón al catálogo. La barra aparece al entrar
+  // fondo de la intro (polvo dorado, en claro u oscuro según el tema) y el botón al catálogo. La barra aparece al entrar
   // a la colección.
   if (!storeOpen) {
+    const logoSrc = document.documentElement.dataset.theme === 'light' ? BRAND.logoLight : BRAND.logoTransparent;
     return (
-      <div className="theme-dark flex h-svh flex-col overflow-hidden">
+      <div className="flex h-svh flex-col overflow-hidden">
         {/* El botón espera a que la intro empiece a irse (ver animations.css). Si hubo intro, el logo
             ya está en su sitio debajo de ella y no vuelve a entrar. */}
         <main className={`relative flex-1 ${HOME_STACK} ${homeReady ? 'home-ready' : ''}`}>
@@ -244,7 +245,7 @@ export default function App() {
           </h1>
           <div className={`relative ${introPlayed ? '' : 'home-logo'}`}>
             <img
-              src={BRAND.logoTransparent}
+              src={logoSrc}
               alt={`${BRAND.name} ${BRAND.tagline}`}
               width="720"
               height="720"
@@ -253,7 +254,7 @@ export default function App() {
             {!introPlayed && (
               <div
                 className="logo-shine pointer-events-none absolute inset-0"
-                style={{ '--logo': `url(${BRAND.logoTransparent})` }}
+                style={{ '--logo': `url(${logoSrc})` }}
               />
             )}
           </div>
@@ -288,8 +289,13 @@ export default function App() {
         </main>
       ) : (
         <main className="flex-1">
-          {/* Los filtros van en la portada, debajo de "Nuestra colección". */}
-          <CollectionHero products={shop} onExplore={openDetail}>
+          {/* Portada: ESSENCS con los frascos flotando y, debajo, el carrusel de destacados. */}
+          {shop.length > 0 && <HouseHero products={shop} onExplore={openDetail} />}
+          {shop.length > 0 && <FeaturedReel products={shop} onExplore={openDetail} onAddToCart={setSizing} />}
+          {shop.length > 0 && <FormatSteps products={shop} />}
+
+          {/* Los filtros van debajo de "Nuestra colección". */}
+          <CollectionHero>
             <ControlBar
               resultCount={visible.length}
               gender={gender}
@@ -297,6 +303,8 @@ export default function App() {
               sortBy={sortBy}
               onSortChange={setSortBy}
               notes={topNotes}
+              query={query}
+              onQueryChange={setQuery}
             />
           </CollectionHero>
 
@@ -314,6 +322,7 @@ export default function App() {
                   onResetFilters={() => {
                     setGender(null);
                     setSortBy('featured');
+                    setQuery('');
                   }}
                 />
               )}
@@ -325,6 +334,22 @@ export default function App() {
       )}
 
       <Footer />
+      {cart.length > 0 && (
+        <>
+          {/* Deja libre el alto de la barra para que no tape el final de la página. */}
+          <div aria-hidden="true" className="h-[4.75rem] sm:h-24" />
+          <BagBar
+            count={getCartCount(cart)}
+            added={added}
+            onAddedGone={clearAdded}
+            advisorUrl={advisorUrl}
+            onOpenCart={() => {
+              setAdded(null);
+              setCartOpen(true);
+            }}
+          />
+        </>
+      )}
       {modals}
     </div>
   );
